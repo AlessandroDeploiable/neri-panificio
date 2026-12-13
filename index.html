@@ -201,86 +201,6 @@ body.menu-on{overflow:hidden}
 .piede .credito{flex-basis:100%;font-size:12px;opacity:.6}
 .piede .righe a:hover{text-decoration:underline;text-underline-offset:3px}
 
-/* ordina: il modulo; la torta accanto si compone con le scelte (ordine.js + regia) */
-.ordina{position:relative;z-index:1;padding:18svh var(--pad) 14svh}
-.ord-griglia{display:grid;grid-template-columns:minmax(0,54%) 1fr;gap:clamp(32px,5vw,90px)}
-.ordina h2{font-size:clamp(44px,5.6vw,96px)}
-.ordina .testo{margin-top:24px}
-.ordina .testo a.sotto{border-bottom:1px solid currentColor;white-space:nowrap}
-.ord-passo{border-top:1px solid var(--riga);padding:30px 0 34px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:0 16px}
-.ord-sx>.ord-passo:nth-child(4){margin-top:52px}
-.ord-n{font:400 12px/1.6 var(--m);opacity:.72;padding-top:5px}
-.ord-passo h3{font-family:var(--d);font-weight:800;font-stretch:125%;text-transform:uppercase;font-size:clamp(24px,2vw,32px);letter-spacing:-.02em;line-height:1}
-.ord-passo h3 em{font-style:normal;font-weight:200;font-stretch:62%;color:var(--acc)}
-.ord-passo .aiuto{font-size:15px;opacity:.72;margin-top:8px}
-.ord-campi{grid-column:2;margin-top:22px;display:flex;flex-wrap:wrap;gap:10px 10px;align-items:flex-end}
-.ord-campi.stretto{grid-column:auto;margin-top:0}
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-/* scelte a cartiglio: il bordo rientra come il bollino, piene quando sono scelte */
-.sc{position:relative;display:inline-grid;place-items:center;padding:14px 28px;cursor:pointer;font:600 14px/1 var(--t);font-stretch:108%;isolation:isolate;transition:color .3s}
-.sc input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
-.sc svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible}
-.sc path{fill:transparent;stroke:currentColor;stroke-opacity:.4;stroke-width:1;vector-effect:non-scaling-stroke;transition:fill .3s,stroke-opacity .3s,stroke .3s}
-.sc:hover path{stroke-opacity:1}
-.sc:has(input:checked){color:var(--notte)}
-.sc:has(input:checked) path{fill:var(--insegna);stroke:var(--insegna);stroke-opacity:1}
-.sc:has(input:focus-visible){outline:2px solid var(--insegna);outline-offset:5px}
-/* quanti siete */
-.conta{display:flex;align-items:center;gap:16px}
-.conta button{width:52px;height:52px;border:1px solid var(--riga);background:none;color:inherit;font:300 26px/1 var(--t);cursor:pointer;transition:background .25s,color .25s,border-color .25s}
-.conta button:hover{background:var(--fg);color:var(--bg);border-color:var(--fg)}
-.conta output{font-family:var(--d);font-weight:800;font-stretch:125%;font-size:clamp(56px,5vw,84px);line-height:.9;min-width:2.2ch;text-align:center;font-variant-numeric:tabular-nums}
-.conta span{font:400 12px/1.4 var(--m);text-transform:uppercase;opacity:.72;margin-left:4px}
-/* campi */
-.campo{display:grid;gap:8px;flex:1 1 220px;min-width:0}
-.campo.largo,.campo.scritta{flex-basis:100%}
-.campo>span{font:400 11px/1.4 var(--m);text-transform:uppercase;opacity:.72}
-.campo input,.campo textarea{width:100%;background:transparent;border:0;border-bottom:1px solid var(--riga);border-radius:0;color:inherit;font:400 20px/1.3 var(--t);padding:10px 0;outline:0;resize:vertical;transition:border-color .3s}
-.campo input:focus,.campo textarea:focus{border-color:var(--insegna)}
-.campo input::placeholder,.campo textarea::placeholder{color:color-mix(in srgb,var(--fg) 32%,transparent)}
-.scritta input{font-family:var(--d);font-weight:800;font-stretch:125%;text-transform:uppercase;font-size:clamp(24px,2.2vw,34px);letter-spacing:-.01em}
-.campo.err input,.giorni.err .gg{border-color:#F08A6C}
-.altro{justify-self:start;background:none;border:0;color:inherit;font:400 12px/1.4 var(--m);text-transform:uppercase;cursor:pointer;border-bottom:1px solid currentColor;padding:0 0 3px;opacity:.8}
-.altro:hover{opacity:1}
-.note[hidden]{display:none}
-/* i giorni */
-.giorni{display:grid;grid-auto-flow:column;grid-auto-columns:74px;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 8px;scroll-snap-type:x proximity;-webkit-mask:linear-gradient(90deg,#000 85%,transparent)}
-.giorni::-webkit-scrollbar{display:none}
-.gg{scroll-snap-align:start;position:relative;display:grid;gap:5px;justify-items:center;padding:12px 0 13px;border:1px solid var(--riga);cursor:pointer;transition:background .25s,color .25s,border-color .25s}
-.gg:hover{border-color:var(--fg)}
-.gg input{position:absolute;opacity:0;pointer-events:none}
-.gg small{font:400 11px/1 var(--m);text-transform:uppercase;opacity:.72}
-.gg b{font-family:var(--d);font-weight:800;font-stretch:125%;font-size:30px;line-height:1}
-.gg:has(input:checked){background:var(--insegna);color:var(--notte);border-color:var(--insegna)}
-.gg:has(input:focus-visible){outline:2px solid var(--insegna);outline-offset:3px}
-/* il biglietto: carta col bordo a pizzo, come il cartoncino sotto le paste */
-.ord-dx{display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:30px}
-.biglietto{position:relative;width:100%;max-width:460px;margin-left:auto;background:var(--carta);color:#2B1712;--fg:#2B1712;--bg:var(--carta);--acc:var(--rosso);
-  padding:34px 32px 30px;
-  -webkit-mask:radial-gradient(circle 7px at 50% 0,#0000 97%,#000) 50% 0/19px 51% repeat-x,radial-gradient(circle 7px at 50% 100%,#0000 97%,#000) 50% 100%/19px 51% repeat-x;
-          mask:radial-gradient(circle 7px at 50% 0,#0000 97%,#000) 50% 0/19px 51% repeat-x,radial-gradient(circle 7px at 50% 100%,#0000 97%,#000) 50% 100%/19px 51% repeat-x}
-.big-testa{display:flex;justify-content:space-between;gap:12px;font:400 11px/1.4 var(--m);text-transform:uppercase;opacity:.75;padding-bottom:14px;border-bottom:1px dashed color-mix(in srgb,currentColor 40%,transparent)}
-.big-tit{font-family:var(--d);font-weight:800;font-stretch:125%;text-transform:uppercase;font-size:clamp(26px,2.2vw,34px);line-height:.95;letter-spacing:-.02em;margin:20px 0 16px}
-.big-tit b{color:var(--rosso);font-weight:800}
-.big-righe{display:grid;gap:0;font-size:15px;line-height:1.35}
-.big-righe div{display:grid;grid-template-columns:86px 1fr;gap:12px;padding:8px 0;border-bottom:1px solid color-mix(in srgb,currentColor 14%,transparent)}
-.big-righe dt{font:400 11px/1.9 var(--m);text-transform:uppercase;opacity:.65}
-.big-righe dd{overflow-wrap:anywhere}
-.big-righe dd:first-letter{text-transform:uppercase}
-.big-righe dd.vuoto{opacity:.35}
-.biglietto .cartiglio{margin-top:24px;width:100%;padding:18px 20px;font-size:14px}
-.biglietto .cartiglio:disabled{cursor:default}
-.big-err{font-size:14px;color:var(--rosso);font-weight:600;margin-top:12px}
-.big-err:empty{display:none}
-.big-nota{font:400 11px/1.5 var(--m);text-transform:uppercase;opacity:.6;margin-top:14px}
-.timbro{position:absolute;right:14px;bottom:150px;mix-blend-mode:multiply;display:grid;place-items:center;padding:12px 26px;color:var(--rosso);transform:rotate(-9deg) scale(1.6);opacity:0;pointer-events:none;transition:transform .5s cubic-bezier(.3,1.6,.5,1),opacity .2s}
-.timbro svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.timbro path{fill:none;stroke:currentColor;stroke-width:2.5;vector-effect:non-scaling-stroke}
-.timbro span{font-family:var(--d);font-weight:800;font-stretch:125%;text-transform:uppercase;font-size:20px;letter-spacing:.01em}
-.inviato .timbro{opacity:.92;transform:rotate(-9deg) scale(1)}
-.inviato .biglietto .cartiglio path{fill:transparent}
-.inviato .biglietto .cartiglio{color:var(--fg)}
-
 .no-webgl #torta{display:none}
 
 @media (max-width:900px){
@@ -318,18 +238,6 @@ body.menu-on{overflow:hidden}
   .domande{grid-template-columns:1fr}
   .domande h2,.faq{grid-column:1}
   .cv{height:400px}
-}
-@media (max-width:1099px){
-  .ord-griglia{grid-template-columns:1fr}
-  .biglietto{position:relative;bottom:auto;margin:0;max-width:560px}
-}
-@media (max-width:767px){
-  .ordina{padding:12svh var(--pad) 10svh}
-  .ord-passo{grid-template-columns:1fr;padding:26px 0 30px}
-  .ord-n{padding:0 0 10px}
-  .ord-campi{grid-column:1}
-  .sc{padding:13px 20px;font-size:13px}
-  .biglietto{padding:30px 22px 26px}
 }
 @media (prefers-reduced-motion:reduce){
   .hero h1 span i,.hero-testo p,.hero-testo .cartiglio,.giu{animation:none;transform:none;opacity:1}
@@ -430,12 +338,12 @@ body.menu-on{overflow:hidden}
 </svg></a>
   <nav aria-label="Sezioni">
     <a href="#banco">Il banco</a><a href="#la-torta">Le torte</a><a href="#domande">Domande</a><a href="#vieni">Dove</a>
-    <a class="cartiglio" href="#ordina"><svg viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true"><path d="M8 2H192C182 18 182 38 192 54H8C18 38 18 18 8 2Z"/></svg>Ordina una torta</a>
+    <a class="cartiglio" href="ordina.html"><svg viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true"><path d="M8 2H192C182 18 182 38 192 54H8C18 38 18 18 8 2Z"/></svg>Ordina una torta</a>
     <button class="apri" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
   </nav>
 </header>
 <div id="menu" class="menu" hidden>
-  <nav aria-label="Menu"><a href="#banco">Il banco</a><a href="#la-torta">Le torte</a><a href="#vetrina">Dal banco</a><a href="#domande">Domande</a><a href="#vieni">Dove siamo</a><a href="#ordina">Ordina una torta</a></nav>
+  <nav aria-label="Menu"><a href="#banco">Il banco</a><a href="#la-torta">Le torte</a><a href="#vetrina">Dal banco</a><a href="#domande">Domande</a><a href="#vieni">Dove siamo</a><a href="ordina.html">Ordina una torta</a></nav>
   <a class="menu-tel d" href="tel:+390516446666">051 644 6666</a>
   <p>Via Saragozza 85/a, Bologna · sotto il portico di San Luca</p>
 </div>
@@ -445,7 +353,7 @@ body.menu-on{overflow:hidden}
     <div class="hero-testo">
       <h1 class="d"><span><i>Una storia</i></span><span><i><em>infinita.</em></i></span></h1>
       <p class="testo">Il forno e la pasticceria sotto il portico di San Luca, a due passi da Porta Saragozza. Ogni mattina si ricomincia da capo.</p>
-      <a class="cartiglio pieno" href="#ordina"><svg viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true"><path d="M8 2H192C182 18 182 38 192 54H8C18 38 18 18 8 2Z"/></svg>Ordina una torta</a>
+      <a class="cartiglio pieno" href="ordina.html"><svg viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true"><path d="M8 2H192C182 18 182 38 192 54H8C18 38 18 18 8 2Z"/></svg>Ordina una torta</a>
     </div>
     <span class="giu"><i></i>Scorri</span>
   </section>
@@ -509,34 +417,6 @@ body.menu-on{overflow:hidden}
       <figcaption><span>Sotto il portico di San Luca, appena fuori Porta Saragozza.</span><a class="sotto" href="https://www.google.com/maps/search/?api=1&amp;query=Panificio+Pasticceria+Neri+via+Saragozza+85%2Fa+Bologna" rel="noopener" target="_blank">Apri in Google Maps</a></figcaption>
     </figure>
   </section>
-  <section id="ordina" class="ordina" data-posa="ordina" data-ora="notte" aria-label="Ordina la tua torta">
-    <form id="ord" class="ord-griglia" novalidate>
-      <div class="ord-sx">
-        <p class="sopratitolo rivela">(06) — Ordina</p>
-        <h2 class="d rivela">La tua torta, <em>prenotata.</em></h2>
-        <p class="testo rivela">Le stesse cinque scelte di prima. Mentre scegli, la torta qui accanto si compone. Poi Nadia ti richiama per confermare. Se preferisci, chiama: <a class="sotto" href="tel:+390516446666">051 644 6666</a>.</p>
-<div class="ord-passo rivela"><span class="ord-n">(01)</span><div><h3 id="h-pers">Quanti <em>siete?</em></h3><p class="aiuto">Ci dici le persone, alla misura pensiamo noi.</p></div><div class="ord-campi" role="group" aria-labelledby="h-pers"><div class="conta"><button type="button" data-d="-1" aria-label="Una persona in meno">−</button><output id="o-pers" aria-live="polite">10</output><button type="button" data-d="1" aria-label="Una persona in più">+</button><span>persone</span><input type="hidden" name="persone" value="10"></div></div></div><div class="ord-passo rivela"><span class="ord-n">(02)</span><div><h3 id="h-dentro">Cosa c'è <em>dentro.</em></h3><p class="aiuto">Se hai un'idea diversa, scrivila in fondo.</p></div><div class="ord-campi" role="group" aria-labelledby="h-dentro"><label class="sc"><input type="radio" name="dentro" value="Crema pasticcera"><svg viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true"><path d="M8 2H192C182 18 182 38 192 54H8C18 38 18 18 8 2Z"/></svg><span>Crema pasticcera</span></label><label class="sc"><input type="radio" name="dentro" value="Chantilly"><svg viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true"><path d="M8 2H192C182 18 182 38 192 54H8C18 38 18 18 8 2Z"/></svg><span>Chantilly</span></label><label class="sc"><input type="radio" name="dentro" value="Cioccolato"><svg viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true"><path d="M8 2H192C182 18 182 38 192 54H8C18 38 18 18 8 2Z"/></svg><span>Cioccolato</span></label></div></div><div class="ord-passo rivela"><span class="ord-n">(03)</span><div><h3 id="h-veste">Come la <em>vestiamo.</em></h3><p class="aiuto">Per le forme a cuore o a numero ci sentiamo al telefono.</p></div><div class="ord-campi" role="group" aria-labelledby="h-veste"><label class="sc"><input type="radio" name="veste" value="Panna e ciuffi"><svg viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true"><path d="M8 2H192C182 18 182 38 192 54H8C18 38 18 18 8 2Z"/></svg><span>Panna e ciuffi</span></label><label class="sc"><input type="radio" name="veste" value="Pasta di zucchero"><svg viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true"><path d="M8 2H192C182 18 182 38 192 54H8C18 38 18 18 8 2Z"/></svg><span>Pasta di zucchero</span></label><label class="sc"><input type="radio" name="veste" value="A cuore o a numero"><svg viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true"><path d="M8 2H192C182 18 182 38 192 54H8C18 38 18 18 8 2Z"/></svg><span>A cuore o a numero</span></label></div></div><div class="ord-passo rivela"><span class="ord-n">(04)</span><div><h3 id="h-frutta">Sopra, la <em>frutta.</em></h3><p class="aiuto">Quella buona del momento, sistemata a mano.</p></div><div class="ord-campi" role="group" aria-labelledby="h-frutta"><label class="sc"><input type="radio" name="frutta" value="Frutta di stagione"><svg viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true"><path d="M8 2H192C182 18 182 38 192 54H8C18 38 18 18 8 2Z"/></svg><span>Frutta di stagione</span></label><label class="sc"><input type="radio" name="frutta" value="Frutti di bosco"><svg viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true"><path d="M8 2H192C182 18 182 38 192 54H8C18 38 18 18 8 2Z"/></svg><span>Frutti di bosco</span></label><label class="sc"><input type="radio" name="frutta" value="Niente frutta"><svg viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true"><path d="M8 2H192C182 18 182 38 192 54H8C18 38 18 18 8 2Z"/></svg><span>Niente frutta</span></label></div></div><div class="ord-passo rivela"><span class="ord-n">(05)</span><div><h3 id="h-ritiro">Il nome, e la <em>ritiri.</em></h3><p class="aiuto">Cosa scriviamo sopra, e quando passi al banco.</p></div><div class="ord-campi" role="group" aria-labelledby="h-ritiro"><label class="campo scritta"><span>La scritta sulla torta</span><input name="scritta" maxlength="24" autocomplete="off" placeholder="Auguri Giulia"></label><div class="campo largo"><span id="h-giorno">Il giorno</span><div class="giorni" role="radiogroup" aria-labelledby="h-giorno"></div></div><div class="campo largo"><span id="h-quando">Quando passi</span><div class="ord-campi stretto" role="radiogroup" aria-labelledby="h-quando"><label class="sc"><input type="radio" name="quando" value="Di mattina"><svg viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true"><path d="M8 2H192C182 18 182 38 192 54H8C18 38 18 18 8 2Z"/></svg><span>Di mattina</span></label><label class="sc"><input type="radio" name="quando" value="Di pomeriggio"><svg viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true"><path d="M8 2H192C182 18 182 38 192 54H8C18 38 18 18 8 2Z"/></svg><span>Di pomeriggio</span></label></div></div><label class="campo campo-nome"><span>Il tuo nome</span><input name="nome" required minlength="2" autocomplete="name" placeholder="Nome e cognome"></label><label class="campo campo-tel"><span>Il telefono</span><input name="tel" type="tel" required autocomplete="tel" inputmode="tel" placeholder="Ti chiamiamo qui"></label><div class="campo largo"><button class="altro" type="button" aria-expanded="false">+ Allergie o richieste</button><label class="note" hidden><span class="vh">Allergie o richieste</span><textarea name="note" rows="3" placeholder="Intolleranze, un colore, un'idea per la decorazione…"></textarea></label></div></div></div>
-      </div>
-      <div class="ord-dx">
-        <div class="biglietto" aria-live="polite">
-          <div class="big-testa"><span>Neri · Via Saragozza 85/a</span><span>Su ordinazione</span></div>
-          <p class="big-tit">Torta per <b id="b-pers">10</b> persone</p>
-          <dl class="big-righe">
-            <div><dt>Dentro</dt><dd id="b-dentro">—</dd></div>
-            <div><dt>Fuori</dt><dd id="b-veste">—</dd></div>
-            <div><dt>Sopra</dt><dd id="b-frutta">—</dd></div>
-            <div><dt>Scritta</dt><dd id="b-scritta">—</dd></div>
-            <div><dt>Ritiro</dt><dd id="b-ritiro">—</dd></div>
-            <div><dt>A nome di</dt><dd id="b-chi">—</dd></div>
-          </dl>
-          <button class="cartiglio pieno" type="submit"><svg viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true"><path d="M8 2H192C182 18 182 38 192 54H8C18 38 18 18 8 2Z"/></svg>Manda l'ordine</button>
-          <p class="big-err" role="alert"></p>
-          <p class="big-nota" id="b-nota">Nessun pagamento online. Nadia ti richiama per confermare.</p>
-          <div class="timbro" aria-hidden="true"><svg viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true"><path d="M8 2H192C182 18 182 38 192 54H8C18 38 18 18 8 2Z"/></svg><span>Prenotata</span></div>
-        </div>
-      </div>
-    </form>
-  </section>
 </main>
 
 <footer class="piede" data-posa="piede" data-ora="notte">
@@ -591,6 +471,6 @@ body.menu-on{overflow:hidden}
 
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/lenis.min.js"></script>
-<script src="js/scena.js?v=1797191969"></script>
+<script src="js/scena.js?v=1797193334"></script>
 </body>
 </html>
