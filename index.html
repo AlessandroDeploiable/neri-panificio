@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Panificio Pasticceria Neri · Torte su ordinazione a Bologna, via Saragozza</title>
+<meta name="description" content="Forno di quartiere in via Saragozza 85/a. Pane ogni mattina e torte su ordinazione per compleanni, anniversari e feste.">
+<style>
+@font-face{font-family:Archivo;src:url(fonts/archivo-latin-standard-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2");font-display:swap}
+:root{--bg:#1E120D;--fg:#F4E6CF;--insegna:#EFCB57;--rosso:#A3242B;--oro:#C9A25A;--notte:#1E120D;--carta:#F4E6CF;
+  --d:Archivo,system-ui,sans-serif;--t:Archivo,system-ui,sans-serif;--m:"IBM Plex Mono",ui-monospace,monospace;--acc:var(--insegna);
+  --riga:color-mix(in srgb,var(--fg) 22%,transparent);
+  --pad:clamp(20px,4vw,56px);
+  --grana:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .1 0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--fg)}
+html[data-ora=insegna]{--acc:var(--rosso)}
+html[data-ora=ocra]{--acc:#6E1216}
+body{font:400 18px/1.6 var(--t);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+ul,ol{list-style:none}
+::selection{background:var(--insegna);color:var(--notte)}
+/* fondo: grana e un alone caldo dove sta la torta */
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(55% 60% at 60% 62%,color-mix(in srgb,#fff 14%,transparent),transparent 70%),
+             radial-gradient(120% 80% at 50% 120%,color-mix(in srgb,#000 22%,transparent),transparent 60%),var(--grana)}
+#torta{position:fixed;inset:0;width:100%;height:100svh;z-index:0;pointer-events:none;display:block}
+#torta.sopra{z-index:4}
+main,footer{position:relative}
+.barra{transition:transform .5s cubic-bezier(.2,.7,.1,1)}
+.barra.nascosta{transform:translateY(-110%)}
+
+/* barra */
+.barra{position:fixed;top:0;left:0;right:0;z-index:10;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:20px;padding:16px var(--pad);color:var(--fg)}
+.barra .logo svg{width:92px;height:auto;display:block;color:var(--fg)}
+.barra nav{display:flex;gap:30px;justify-content:flex-end;align-items:center;font:400 12px/1 var(--m);text-transform:uppercase}
+.barra nav a:not(.cartiglio){position:relative}
+.barra nav a:not(.cartiglio)::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .5s cubic-bezier(.2,.7,.1,1)}
+.barra nav a:not(.cartiglio):hover::after{transform:scaleX(1);transform-origin:left}
+
+/* pulsante a cartiglio: i lati rientrano come il bollino */
+.cartiglio{position:relative;display:inline-grid;place-items:center;padding:14px 34px;font:600 13px/1 var(--t);font-stretch:112%;text-transform:uppercase;color:var(--fg);isolation:isolate;white-space:nowrap}
+.cartiglio svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible}
+.cartiglio path{fill:transparent;stroke:currentColor;stroke-width:1;vector-effect:non-scaling-stroke;transition:fill .35s}
+.cartiglio:hover{color:var(--bg)}
+.cartiglio:hover path{fill:var(--fg)}
+.cartiglio.pieno{color:var(--bg)}
+.cartiglio.pieno path{fill:var(--fg)}
+.cartiglio.pieno:hover{color:var(--fg)}
+.cartiglio.pieno:hover path{fill:transparent}
+
+/* menu a tutto schermo (telefono) */
+.apri{display:none;background:none;border:1px solid var(--riga);color:inherit;font:400 12px/1 var(--m);text-transform:uppercase;padding:12px 18px;cursor:pointer}
+.menu{position:fixed;inset:0;z-index:9;background:var(--notte);display:flex;flex-direction:column;justify-content:flex-end;gap:28px;padding:110px var(--pad) 40px}
+.menu[hidden]{display:none}
+.menu nav{display:flex;flex-direction:column;gap:6px}
+.menu nav a{font-family:var(--d);font-weight:800;font-stretch:125%;text-transform:uppercase;font-size:clamp(34px,9vw,60px);line-height:1.02;letter-spacing:-.02em}
+.menu-tel{font-size:32px;color:var(--insegna)}
+.menu p{font-size:14px;opacity:.75}
+body.menu-on{overflow:hidden}
+
+/* titoli */
+.d{font-family:var(--d);font-weight:800;font-stretch:125%;text-transform:uppercase;letter-spacing:-.02em;line-height:.9;text-wrap:balance}
+.d em,.parole em{font-style:normal;font-weight:200;font-stretch:62%;letter-spacing:-.01em;color:var(--acc)}
+.rivela{opacity:0;transform:translateY(36px);transition:opacity 1.1s cubic-bezier(.2,.7,.1,1),transform 1.1s cubic-bezier(.2,.7,.1,1)}
+.rivela.visto{opacity:1;transform:none}
+.sopratitolo{font:400 12px/1.4 var(--m);text-transform:uppercase;opacity:.72;margin-bottom:28px}
+.testo{font-size:clamp(18px,1.3vw,20px);line-height:1.6;max-width:30rem;text-wrap:pretty}
+.manca{opacity:.7;font-style:italic}
+
+/* 1 · apertura: un blocco solo a sinistra, la torta a destra */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:120px var(--pad) 80px}
+.hero-testo{max-width:none;display:flex;flex-direction:column;align-items:flex-start;gap:28px}
+.hero h1{font-size:clamp(50px,9.8vw,160px);line-height:.86;letter-spacing:-.025em}
+.hero-testo p{max-width:30rem}
+.hero h1 span{display:block;overflow:hidden;padding-bottom:.1em}
+.hero h1 span i{display:block;font-style:normal;transform:translateY(105%);animation:sale 1.4s cubic-bezier(.2,.7,.1,1) forwards}
+.hero h1 span:nth-child(2) i{animation-delay:.12s}
+@keyframes sale{to{transform:none}}
+.hero-testo p,.hero-testo .cartiglio,.giu{opacity:0;animation:appare 1s .9s forwards}
+@keyframes appare{to{opacity:1}}
+.giu{position:absolute;left:var(--pad);bottom:34px;font:400 11px/1 var(--m);text-transform:uppercase;display:inline-flex;gap:12px;align-items:center}
+.giu i{width:1px;height:42px;background:currentColor;display:block;animation:giu 2.2s ease-in-out infinite}
+@keyframes giu{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* 2 · il forno */
+.manifesto{min-height:190svh;padding:24svh var(--pad) 30svh}
+.parole{font-family:var(--d);font-weight:800;font-stretch:118%;text-transform:uppercase;font-size:clamp(30px,4.2vw,66px);line-height:.98;letter-spacing:-.015em;max-width:min(17em,72vw)}
+.parole span{opacity:.16;transition:opacity .2s linear}
+.firma{margin-top:52px;font:400 12px/1.4 var(--m);text-transform:uppercase;display:flex;gap:16px;align-items:center}
+.firma svg{width:54px;flex:none;color:var(--oro)}
+
+/* 3 · la torta, cinque scelte */
+.passi{height:950svh}
+.passi .fisso{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(0,44%) 1fr;padding:120px var(--pad) 40px}
+.passi .sx{position:relative;display:flex;flex-direction:column;justify-content:center}
+.passi .testa{position:absolute;top:0;left:0}
+.passi-testi{position:relative;min-height:18rem}
+.passo-testo{position:absolute;left:0;right:0;top:0;opacity:0;transform:translateY(24px);transition:opacity .6s,transform .8s cubic-bezier(.2,.7,.1,1);pointer-events:none}
+.passo-testo.su{opacity:1;transform:none}
+.passo-testo h2{font-size:clamp(40px,4.4vw,76px)}
+.passo-testo p{margin-top:26px}
+/* segnaposto delle foto: la sagoma del bollino, vuota */
+.slot{position:relative;display:grid;place-items:center;min-height:0}
+.slot svg{position:absolute;inset:0;width:100%;height:100%}
+.slot path{fill:color-mix(in srgb,currentColor 7%,transparent);stroke:currentColor;stroke-opacity:.45;stroke-width:1;vector-effect:non-scaling-stroke;stroke-dasharray:5 5}
+.slot span{position:relative;font-size:14px;text-align:center;padding:0 28px}
+
+/* sipario d'ingresso (A1) */
+.sipario{position:fixed;inset:0;z-index:30;background:var(--notte);display:grid;place-items:center;transition:transform 1.1s cubic-bezier(.76,0,.24,1) 1s}
+.sipario div{width:min(46vw,300px);color:var(--oro);animation:appare .8s both}
+.sipario svg{width:100%;height:auto;display:block}
+.pronto .sipario{transform:translateY(-101%)}
+
+/* cosa trovi al banco: schede che si impilano (S2) */
+.banco{padding:22svh var(--pad) 12svh}
+.banco-testa{margin-bottom:8svh}
+.banco-testa h2,.vetrina-testa h2,.domande h2{font-size:clamp(40px,5.6vw,96px)}
+.banco-testa p,.vetrina-testa p{margin-top:20px}
+.stk{position:sticky;top:calc(84px + var(--i)*20px);height:72svh;min-height:420px;margin-bottom:32px;display:grid;grid-template-columns:1.15fr 1fr;grid-template-rows:minmax(0,1fr);gap:24px;padding:clamp(24px,3.4vw,52px);transform-origin:50% 0;will-change:transform;border:1px solid color-mix(in srgb,currentColor 18%,transparent);
+  clip-path:polygon(22px 0,calc(100% - 22px) 0,100% 22px,100% calc(100% - 22px),calc(100% - 22px) 100%,22px 100%,0 calc(100% - 22px),0 22px)}
+.stk.insegna{--acc:var(--rosso)}.stk.ocra{--acc:#6E1216}.stk.rosso,.stk.bruno{--acc:var(--insegna)}
+.stk.ocra{background:#D9963C;color:#2B1712}.stk.insegna{background:#EFCB57;color:#2B1712}.stk.rosso{background:#A3242B;color:#F7E9D2}.stk.bruno{background:#3A2219;color:#EBD3A0}
+.stk>div:first-child{display:flex;flex-direction:column;justify-content:flex-end}
+.stk h3{font-size:clamp(40px,5.4vw,96px)}
+.stk .testo{margin-top:22px}
+.stk .esempi{margin-top:26px;padding-top:16px;border-top:1px solid color-mix(in srgb,currentColor 25%,transparent);font:400 12px/1.5 var(--m);text-transform:uppercase;max-width:30rem}
+.stk .slot{justify-self:end;height:100%;aspect-ratio:4/5;max-width:100%}
+
+/* dal banco: carosello curvo (G2) */
+.vetrina{padding:20svh 0 14svh;overflow:hidden}
+.vetrina-testa{padding:0 var(--pad);margin-bottom:5svh}
+.cv{height:460px;perspective:1100px;cursor:grab;touch-action:pan-y;user-select:none}
+.cvr{position:relative;width:100%;height:100%;transform-style:preserve-3d;transform:translateZ(760px)}
+.cvi{position:absolute;left:50%;top:50%;width:280px;height:370px;margin:-185px 0 0 -140px;backface-visibility:hidden;display:grid}
+.slot.piena{margin:0;display:block}.slot.piena img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:url(#sagoma)}.slot.piena path{fill:none;stroke-opacity:.9;stroke-width:1.5;stroke-dasharray:none}.slot figcaption{position:absolute;left:14px;bottom:18px;font:400 12px/1 var(--m);padding:7px 10px;background:var(--carta);color:var(--notte)}
+.cvb{display:flex;justify-content:center;gap:12px;margin-top:30px}
+.cvb button{width:50px;height:50px;border:1px solid var(--riga);border-radius:50%;background:none;color:inherit;font:inherit;cursor:pointer;transition:background .25s,color .25s}
+.cvb button:hover{background:var(--fg);color:var(--bg)}
+
+/* domande a fisarmonica (M3) */
+.domande{padding:20svh var(--pad);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--pad);align-items:start}
+.domande h2{grid-column:1/span 5}
+.faq{grid-column:7/span 6;border-top:1px solid var(--riga)}
+.q{border-bottom:1px solid var(--riga)}
+.q button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 4px;background:none;border:0;color:inherit;text-align:left;font-family:var(--d);font-weight:700;font-stretch:112%;font-size:clamp(20px,1.7vw,26px);letter-spacing:-.01em;cursor:pointer}
+.q button i{position:relative;width:16px;height:16px;flex:none}
+.q button i::before,.q button i::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:currentColor;transition:transform .4s}
+.q button i::after{transform:rotate(90deg)}
+.q.on button i::after{transform:rotate(0)}
+.q>div{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.2,.7,.1,1)}
+.q.on>div{grid-template-rows:1fr}
+.q>div p{overflow:hidden;max-width:34rem;padding-inline:4px}
+.q.on>div p{padding-bottom:26px}
+
+/* orari con «aperto adesso» (K1) */
+.hrs .st{display:flex;align-items:center;gap:10px}
+.hrs .st i{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.5;flex:none}
+.hrs .st.op i{background:#7BD08F;opacity:1}
+.hrs li{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:15px;opacity:.9}
+.hrs li.td{opacity:1;font-weight:600}
+
+/* chiusura */
+.vieni{min-height:100svh;padding:18svh var(--pad) 14svh;display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,5vw,90px);align-items:center;position:relative;z-index:1}
+.vieni-testo{display:flex;flex-direction:column;align-items:flex-start}
+.mappa{margin:0}
+.mapi{position:relative;aspect-ratio:1000/545;overflow:hidden;clip-path:polygon(22px 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%,0 22px);background:#1E120D}
+.mapi::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 80px 10px rgba(20,10,6,.75)}
+.mapc{position:absolute;inset:0}
+.mapc img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 1.8s cubic-bezier(.2,.7,.1,1)}
+.mappa.visto .mapc img{transform:scale(1)}
+.mappa.visto .mapi:hover .mapc img{transform:scale(1.04)}
+.ml{position:absolute;z-index:2;transform:translate(-50%,0);font-size:12px;letter-spacing:.02em;color:var(--carta);opacity:.8;white-space:nowrap;pointer-events:none}
+.ml-sx{transform:none}
+.mp{position:absolute;z-index:3;width:0;height:0;pointer-events:none}
+.mp i{position:absolute;left:-8px;top:-8px;width:16px;height:16px;border-radius:50%;background:var(--insegna);box-shadow:0 0 0 3px var(--notte)}
+.mp i::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--insegna);animation:onda 2.4s ease-out infinite}
+.mp b{position:absolute;left:16px;top:-30px;font:500 13px/1 var(--t);background:var(--insegna);color:var(--notte);padding:7px 10px;white-space:nowrap}
+@keyframes onda{from{transform:scale(1);opacity:.9}to{transform:scale(3.4);opacity:0}}
+.mapl{position:absolute;inset:0;z-index:4}
+.mappa figcaption{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:16px;font-size:15px;opacity:.9}
+.mappa figcaption a{border-bottom:1px solid currentColor;padding-bottom:3px}
+.vieni h2{font-size:clamp(40px,5vw,88px)}
+.telefono{margin-top:28px;white-space:nowrap;font-size:clamp(34px,3.6vw,62px);border-bottom:1px solid var(--riga);padding-bottom:.08em}
+.colonne{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;margin-top:52px;width:100%;border-top:1px solid var(--riga);padding-top:28px}
+.colonne h3{font:400 11px/1.4 var(--m);text-transform:uppercase;opacity:.7;margin-bottom:10px}
+.colonne p{font-size:17px}
+.colonne a.sotto{display:inline-block;margin-top:12px;font-size:15px;border-bottom:1px solid currentColor;padding-bottom:4px}
+.colonne .ig{grid-column:1/-1}
+.colonne .ig a.sotto{margin-top:0}
+
+/* 8 · piede: il bollino grande e la torta sull'alzatina */
+.piede{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--pad) 28px;position:relative;z-index:1}
+.piede .gigante{width:min(100%,56vw);color:var(--oro);margin-bottom:6svh}
+.piede .gigante svg{width:100%;height:auto;display:block}
+.piede .righe{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:14px;border-top:1px solid var(--riga);padding-top:20px}
+.piede .righe nav{display:flex;gap:24px}
+.piede .credito{flex-basis:100%;font-size:12px;opacity:.6}
+.piede .righe a:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* ordina: il modulo; la torta accanto si compone con le scelte (ordine.js + regia) */
+.ordina{position:relative;z-index:1;padding:18svh var(--pad) 14svh}
+.ord-griglia{display:grid;grid-template-columns:minmax(0,54%) 1fr;gap:clamp(32px,5vw,90px)}
+.ordina h2{font-size:clamp(44px,5.6vw,96px)}
+.ordina .testo{margin-top:24px}
+.ordina .testo a.sotto{border-bottom:1px solid currentColor;white-space:nowrap}
+.ord-passo{border-top:1px solid var(--riga);padding:30px 0 34px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:0 16px}
+.ord-sx>.ord-passo:nth-child(4){margin-top:52px}
+.ord-n{font:400 12px/1.6 var(--m);opacity:.72;padding-top:5px}
+.ord-passo h3{font-family:var(--d);font-weight:800;font-stretch:125%;text-transform:uppercase;font-size:clamp(24px,2vw,32px);letter-spacing:-.02em;line-height:1}
+.ord-passo h3 em{font-style:normal;font-weight:200;font-stretch:62%;color:var(--acc)}
+.ord-passo .aiuto{font-size:15px;opacity:.72;margin-top:8px}
+.ord-campi{grid-column:2;margin-top:22px;display:flex;flex-wrap:wrap;gap:10px 10px;align-items:flex-end}
+.ord-campi.stretto{grid-column:auto;margin-top:0}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* scelte a cartiglio: il bordo rientra come il bollino, piene quando sono scelte */
+.sc{position:relative;display:inline-grid;place-items:center;padding:14px 28px;cursor:pointer;font:600 14px/1 var(--t);font-stretch:108%;isolation:isolate;transition:color .3s}
+.sc input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.sc svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible}
+.sc path{fill:transparent;stroke:currentColor;stroke-opacity:.4;stroke-width:1;vector-effect:non-scaling-stroke;transition:fill .3s,stroke-opacity .3s,stroke .3s}
+.sc:hover path{stroke-opacity:1}
+.sc:has(input:checked){color:var(--notte)}
+.sc:has(input:checked) path{fill:var(--insegna);stroke:var(--insegna);stroke-opacity:1}
+.sc:has(input:focus-visible){outline:2px solid var(--insegna);outline-offset:5px}
+/* quanti siete */
+.conta{display:flex;align-items:center;gap:16px}
+.conta button{width:52px;height:52px;border:1px solid var(--riga);background:none;color:inherit;font:300 26px/1 var(--t);cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.conta button:hover{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.conta output{font-family:var(--d);font-weight:800;font-stretch:125%;font-size:clamp(56px,5vw,84px);line-height:.9;min-width:2.2ch;text-align:center;font-variant-numeric:tabular-nums}
+.conta span{font:400 12px/1.4 var(--m);text-transform:uppercase;opacity:.72;margin-left:4px}
+/* campi */
+.campo{display:grid;gap:8px;flex:1 1 220px;min-width:0}
+.campo.largo,.campo.scritta{flex-basis:100%}
+.campo>span{font:400 11px/1.4 var(--m);text-transform:uppercase;opacity:.72}
+.campo input,.campo textarea{width:100%;background:transparent;border:0;border-bottom:1px solid var(--riga);border-radius:0;color:inherit;font:400 20px/1.3 var(--t);padding:10px 0;outline:0;resize:vertical;transition:border-color .3s}
+.campo input:focus,.campo textarea:focus{border-color:var(--insegna)}
+.campo input::placeholder,.campo textarea::placeholder{color:color-mix(in srgb,var(--fg) 32%,transparent)}
+.scritta input{font-family:var(--d);font-weight:800;font-stretch:125%;text-transform:uppercase;font-size:clamp(24px,2.2vw,34px);letter-spacing:-.01em}
+.campo.err input,.giorni.err .gg{border-color:#F08A6C}
+.altro{justify-self:start;background:none;border:0;color:inherit;font:400 12px/1.4 var(--m);text-transform:uppercase;cursor:pointer;border-bottom:1px solid currentColor;padding:0 0 3px;opacity:.8}
+.altro:hover{opacity:1}
+.note[hidden]{display:none}
+/* i giorni */
+.giorni{display:grid;grid-auto-flow:column;grid-auto-columns:74px;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 8px;scroll-snap-type:x proximity;-webkit-mask:linear-gradient(90deg,#000 85%,transparent)}
+.giorni::-webkit-scrollbar{display:none}
+.gg{scroll-snap-align:start;position:relative;display:grid;gap:5px;justify-items:center;padding:12px 0 13px;border:1px solid var(--riga);cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.gg:hover{border-color:var(--fg)}
+.gg input{position:absolute;opacity:0;pointer-events:none}
+.gg small{font:400 11px/1 var(--m);text-transform:uppercase;opacity:.72}
+.gg b{font-family:var(--d);font-weight:800;font-stretch:125%;font-size:30px;line-height:1}
+.gg:has(input:checked){background:var(--insegna);color:var(--notte);border-color:var(--insegna)}
+.gg:has(input:focus-visible){outline:2px solid var(--insegna);outline-offset:3px}
+/* il biglietto: carta col bordo a pizzo, come il cartoncino sotto le paste */
+.ord-dx{display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:30px}
+.biglietto{position:relative;width:100%;max-width:460px;margin-left:auto;background:var(--carta);color:#2B1712;--fg:#2B1712;--bg:var(--carta);--acc:var(--rosso);
+  padding:34px 32px 30px;
+  -webkit-mask:radial-gradient(circle 7px at 50% 0,#0000 97%,#000) 50% 0/19px 51% repeat-x,radial-gradient(circle 7px at 50% 100%,#0000 97%,#000) 50% 100%/19px 51% repeat-x;
+          mask:radial-gradient(circle 7px at 50% 0,#0000 97%,#000) 50% 0/19px 51% repeat-x,radial-gradient(circle 7px at 50% 100%,#0000 97%,#000) 50% 100%/19px 51% repeat-x}
+.big-testa{display:flex;justify-content:space-between;gap:12px;font:400 11px/1.4 var(--m);text-transform:uppercase;opacity:.75;padding-bottom:14px;border-bottom:1px dashed color-mix(in srgb,currentColor 40%,transparent)}
+.big-tit{font-family:var(--d);font-weight:800;font-stretch:125%;text-transform:uppercase;font-size:clamp(26px,2.2vw,34px);line-height:.95;letter-spacing:-.02em;margin:20px 0 16px}
+.big-tit b{color:var(--rosso);font-weight:800}
+.big-righe{display:grid;gap:0;font-size:15px;line-height:1.35}
+.big-righe div{display:grid;grid-template-columns:86px 1fr;gap:12px;padding:8px 0;border-bottom:1px solid color-mix(in srgb,currentColor 14%,transparent)}
+.big-righe dt{font:400 11px/1.9 var(--m);text-transform:uppercase;opacity:.65}
+.big-righe dd{overflow-wrap:anywhere}
+.big-righe dd:first-letter{text-transform:uppercase}
+.big-righe dd.vuoto{opacity:.35}
+.biglietto .cartiglio{margin-top:24px;width:100%;padding:18px 20px;font-size:14px}
+.biglietto .cartiglio:disabled{cursor:default}
+.big-err{font-size:14px;color:var(--rosso);font-weight:600;margin-top:12px}
+.big-err:empty{display:none}
+.big-nota{font:400 11px/1.5 var(--m);text-transform:uppercase;opacity:.6;margin-top:14px}
+.timbro{position:absolute;right:14px;bottom:150px;mix-blend-mode:multiply;display:grid;place-items:center;padding:12px 26px;color:var(--rosso);transform:rotate(-9deg) scale(1.6);opacity:0;pointer-events:none;transition:transform .5s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+.timbro svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.timbro path{fill:none;stroke:currentColor;stroke-width:2.5;vector-effect:non-scaling-stroke}
+.timbro span{font-family:var(--d);font-weight:800;font-stretch:125%;text-transform:uppercase;font-size:20px;letter-spacing:.01em}
+.inviato .timbro{opacity:.92;transform:rotate(-9deg) scale(1)}
+.inviato .biglietto .cartiglio path{fill:transparent}
+.inviato .biglietto .cartiglio{color:var(--fg)}
+
+.no-webgl #torta{display:none}
+
+@media (max-width:900px){
+  .barra nav a:not(.cartiglio){display:none}
+  .barra nav .cartiglio{display:none}
+  .apri{display:inline-block}
+  .vieni{grid-template-columns:1fr}
+}
+@media (max-width:767px){
+  body{font-size:17px}
+  .barra .logo svg{width:76px}
+  .cartiglio{padding:12px 24px;font-size:13px}
+  .hero{justify-content:flex-start;padding-top:120px}
+  .hero h1{font-size:15vw}
+  .hero-testo{max-width:none;gap:20px}
+  .giu{display:none}
+  .manifesto{min-height:0;padding-top:6svh;padding-bottom:10svh}
+  .banco{padding-top:10svh}
+  .parole{max-width:none}
+  /* telefono: torta in alto, testo sotto, gli strati non passano sul titolo */
+  .passi .fisso{grid-template-columns:1fr;padding:90px var(--pad) 40px}
+  .passi .sx{justify-content:flex-end}
+  .passi .testa{display:none}
+  .passi-testi{min-height:13rem}
+  .passo-testo h2{font-size:34px}
+  .colonne{grid-template-columns:1fr;gap:26px}
+  .piede .gigante{width:100%;margin-bottom:4svh}
+  .ml-sx{display:none}
+  .ml,.mp b{font-size:11px}
+  .mapi{aspect-ratio:1000/620}
+}
+@media (max-width:900px){
+  .stk{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);height:78svh}
+  .stk .slot{justify-self:start;aspect-ratio:auto;width:100%}
+  .domande{grid-template-columns:1fr}
+  .domande h2,.faq{grid-column:1}
+  .cv{height:400px}
+}
+@media (max-width:1099px){
+  .ord-griglia{grid-template-columns:1fr}
+  .biglietto{position:relative;bottom:auto;margin:0;max-width:560px}
+}
+@media (max-width:767px){
+  .ordina{padding:12svh var(--pad) 10svh}
+  .ord-passo{grid-template-columns:1fr;padding:26px 0 30px}
+  .ord-n{padding:0 0 10px}
+  .ord-campi{grid-column:1}
+  .sc{padding:13px 20px;font-size:13px}
+  .biglietto{padding:30px 22px 26px}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero h1 span i,.hero-testo p,.hero-testo .cartiglio,.giu{animation:none;transform:none;opacity:1}
+  .giu i{animation:none}
+  .rivela{opacity:1;transform:none;transition:none}
+  .sipario{display:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="sagoma" clipPathUnits="objectBoundingBox"><path d="M0.06 0.06C0.225 0.016 0.375 0.06 0.5 0.032C0.625 0.06 0.775 0.016 0.94 0.06C0.89 0.24 0.89 0.76 0.94 0.94C0.775 0.984 0.625 0.94 0.5 0.968C0.375 0.94 0.225 0.984 0.06 0.94C0.11 0.76 0.11 0.24 0.06 0.06Z"/></clipPath></svg>
+<canvas id="torta" aria-hidden="true"></canvas>
+<div class="sipario" aria-hidden="true"><div><svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -20 1890 1190" aria-hidden="true" focusable="false">
+<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<path d="M72,140 C140,192 230,192 330,166 C480,122 620,34 790,16 C860,9 900,7 925,7 C950,7 990,9 1060,16 C1230,34 1370,122 1520,166 C1620,192 1710,192 1778,140" stroke-width="22"/><path d="M10,252 C120,290 230,318 330,300 C470,272 560,182 700,156 C800,136 870,128 925,128 C980,128 1050,136 1150,156 C1290,182 1380,272 1520,300 C1620,318 1730,290 1840,252" stroke-width="32"/>
+<path d="M10,252 C60,330 104,460 112,600 C118,720 98,820 74,866 C140,930 330,960 470,1010 C620,1065 790,1100 925,1100 C1060,1100 1230,1065 1380,1010 C1520,960 1710,930 1776,866 C1752,820 1732,720 1738,600 C1746,460 1790,330 1840,252" stroke-width="32"/><path d="M98,318 C140,410 178,520 180,640 C182,740 165,810 138,846 C200,862 330,880 460,930 C620,995 790,1050 925,1050 C1060,1050 1230,995 1390,930 C1520,880 1650,862 1712,846 C1685,810 1668,740 1670,640 C1672,520 1710,410 1752,318" stroke-width="20"/><path d="M182,346 C220,430 246,520 248,630 C250,710 246,760 262,792 C330,800 430,830 520,880 C660,960 800,1010 925,1012 C1050,1010 1190,960 1330,880 C1420,830 1520,800 1588,792 C1604,760 1600,710 1602,630 C1604,520 1630,430 1668,346" stroke-width="30"/></g>
+<g fill="currentColor" transform="translate(0.000000,1152.000000) scale(0.100000,-0.100000)">
+<path d="M9565 8864 c-153 -78 -316 -221 -465 -409 -64 -80 -327 -543 -363
+-640 -15 -38 -52 -115 -82 -170 -98 -176 -165 -336 -250 -597 -113 -348 -192
+-349 -290 -4 -21 70 -51 160 -67 200 -55 132 -67 176 -94 354 -31 206 -29 399
+7 640 41 285 3 438 -117 471 -137 38 -225 -136 -203 -400 17 -215 -6 -478 -82
+-919 -59 -347 -211 -818 -326 -1012 -28 -46 -72 -122 -98 -171 -27 -48 -73
+-115 -102 -150 -30 -34 -87 -102 -127 -152 -271 -331 -595 -477 -946 -425
+-145 21 -265 149 -287 305 -18 136 169 310 362 335 44 6 106 22 138 36 62 27
+103 26 114 -3 10 -25 -32 -53 -78 -53 -143 0 -169 -245 -31 -291 108 -37 227
+-5 387 102 308 206 315 405 20 545 -311 149 -859 -48 -1093 -393 -61 -90 -66
+-529 -7 -606 83 -109 268 -219 400 -238 308 -44 639 4 786 114 372 278 435
+344 667 697 165 251 239 388 291 545 71 217 110 285 160 285 59 0 118 -96 166
+-270 15 -52 51 -167 81 -255 87 -256 94 -298 103 -555 9 -283 36 -357 148
+-406 142 -62 210 73 178 348 -25 211 -2 477 60 678 14 47 37 130 50 185 13 55
+42 152 64 215 22 63 52 157 66 208 15 52 46 140 70 196 24 57 55 148 71 202
+15 54 51 146 79 204 29 58 65 138 80 178 15 41 53 108 87 155 33 45 85 120
+115 167 87 134 127 182 200 240 37 30 109 94 159 141 131 124 195 154 329 154
+224 0 361 -137 359 -360 -2 -308 -160 -463 -348 -344 -195 123 -288 119 -303
+-14 -25 -219 303 -393 570 -303 310 104 491 521 368 849 -70 185 -156 282
+-331 372 -144 73 -516 84 -645 19z M12255 8074 c-192 -99 -110 -344 115 -344
+184 0 268 186 138 307 -55 52 -188 71 -253 37z M9535 7053 c-416 -88 -394 -76
+-575 -318 -191 -254 -220 -325 -220 -545 0 -365 144 -636 403 -758 383 -182
+367 -177 545 -168 462 23 739 211 877 594 23 64 59 152 79 194 20 43 48 108
+62 145 67 178 175 152 158 -37 -37 -402 143 -703 463 -774 147 -33 191 -23
+438 97 240 116 247 117 440 40 209 -83 262 -87 536 -38 250 45 259 51 259 172
+0 115 -10 121 -184 107 -244 -20 -357 -1 -479 80 -130 86 -158 192 -104 382
+14 49 31 116 37 149 7 33 28 110 48 170 55 172 44 249 -47 306 -129 82 -253 8
+-312 -186 -17 -55 -55 -174 -84 -265 -32 -98 -60 -210 -70 -275 -22 -142 -40
+-181 -121 -266 -229 -236 -489 -129 -489 201 0 184 34 266 201 489 45 61 88
+127 94 146 50 151 -151 257 -294 155 -26 -19 -68 -49 -93 -67 -67 -47 -172
+-77 -268 -78 -101 0 -123 11 -238 122 -264 253 -432 88 -232 -228 122 -192
+115 -332 -28 -599 -211 -395 -672 -509 -1012 -251 -233 178 -211 312 54 332
+146 11 203 28 323 96 308 174 398 402 260 656 -77 142 -287 250 -427 220z m54
+-368 c114 -58 52 -229 -101 -279 -108 -35 -223 -14 -254 47 -71 136 200 313
+355 232z"/>
+</g>
+<text x="925" y="752" text-anchor="middle" font-family="Instrument Sans, Arial, sans-serif" font-weight="600" font-size="64" letter-spacing="9" fill="currentColor">BOLOGNA</text>
+</svg></div></div>
+
+<header class="barra">
+  <a class="logo" href="#" aria-label="Neri, torna all'inizio"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -20 1890 1190" aria-hidden="true" focusable="false">
+<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<path d="M72,140 C140,192 230,192 330,166 C480,122 620,34 790,16 C860,9 900,7 925,7 C950,7 990,9 1060,16 C1230,34 1370,122 1520,166 C1620,192 1710,192 1778,140" stroke-width="22"/><path d="M10,252 C120,290 230,318 330,300 C470,272 560,182 700,156 C800,136 870,128 925,128 C980,128 1050,136 1150,156 C1290,182 1380,272 1520,300 C1620,318 1730,290 1840,252" stroke-width="32"/>
+<path d="M10,252 C60,330 104,460 112,600 C118,720 98,820 74,866 C140,930 330,960 470,1010 C620,1065 790,1100 925,1100 C1060,1100 1230,1065 1380,1010 C1520,960 1710,930 1776,866 C1752,820 1732,720 1738,600 C1746,460 1790,330 1840,252" stroke-width="32"/><path d="M98,318 C140,410 178,520 180,640 C182,740 165,810 138,846 C200,862 330,880 460,930 C620,995 790,1050 925,1050 C1060,1050 1230,995 1390,930 C1520,880 1650,862 1712,846 C1685,810 1668,740 1670,640 C1672,520 1710,410 1752,318" stroke-width="20"/><path d="M182,346 C220,430 246,520 248,630 C250,710 246,760 262,792 C330,800 430,830 520,880 C660,960 800,1010 925,1012 C1050,1010 1190,960 1330,880 C1420,830 1520,800 1588,792 C1604,760 1600,710 1602,630 C1604,520 1630,430 1668,346" stroke-width="30"/></g>
+<g fill="currentColor" transform="translate(0.000000,1152.000000) scale(0.100000,-0.100000)">
+<path d="M9565 8864 c-153 -78 -316 -221 -465 -409 -64 -80 -327 -543 -363
+-640 -15 -38 -52 -115 -82 -170 -98 -176 -165 -336 -250 -597 -113 -348 -192
+-349 -290 -4 -21 70 -51 160 -67 200 -55 132 -67 176 -94 354 -31 206 -29 399
+7 640 41 285 3 438 -117 471 -137 38 -225 -136 -203 -400 17 -215 -6 -478 -82
+-919 -59 -347 -211 -818 -326 -1012 -28 -46 -72 -122 -98 -171 -27 -48 -73
+-115 -102 -150 -30 -34 -87 -102 -127 -152 -271 -331 -595 -477 -946 -425
+-145 21 -265 149 -287 305 -18 136 169 310 362 335 44 6 106 22 138 36 62 27
+103 26 114 -3 10 -25 -32 -53 -78 -53 -143 0 -169 -245 -31 -291 108 -37 227
+-5 387 102 308 206 315 405 20 545 -311 149 -859 -48 -1093 -393 -61 -90 -66
+-529 -7 -606 83 -109 268 -219 400 -238 308 -44 639 4 786 114 372 278 435
+344 667 697 165 251 239 388 291 545 71 217 110 285 160 285 59 0 118 -96 166
+-270 15 -52 51 -167 81 -255 87 -256 94 -298 103 -555 9 -283 36 -357 148
+-406 142 -62 210 73 178 348 -25 211 -2 477 60 678 14 47 37 130 50 185 13 55
+42 152 64 215 22 63 52 157 66 208 15 52 46 140 70 196 24 57 55 148 71 202
+15 54 51 146 79 204 29 58 65 138 80 178 15 41 53 108 87 155 33 45 85 120
+115 167 87 134 127 182 200 240 37 30 109 94 159 141 131 124 195 154 329 154
+224 0 361 -137 359 -360 -2 -308 -160 -463 -348 -344 -195 123 -288 119 -303
+-14 -25 -219 303 -393 570 -303 310 104 491 521 368 849 -70 185 -156 282
+-331 372 -144 73 -516 84 -645 19z M12255 8074 c-192 -99 -110 -344 115 -344
+184 0 268 186 138 307 -55 52 -188 71 -253 37z M9535 7053 c-416 -88 -394 -76
+-575 -318 -191 -254 -220 -325 -220 -545 0 -365 144 -636 403 -758 383 -182
+367 -177 545 -168 462 23 739 211 877 594 23 64 59 152 79 194 20 43 48 108
+62 145 67 178 175 152 158 -37 -37 -402 143 -703 463 -774 147 -33 191 -23
+438 97 240 116 247 117 440 40 209 -83 262 -87 536 -38 250 45 259 51 259 172
+0 115 -10 121 -184 107 -244 -20 -357 -1 -479 80 -130 86 -158 192 -104 382
+14 49 31 116 37 149 7 33 28 110 48 170 55 172 44 249 -47 306 -129 82 -253 8
+-312 -186 -17 -55 -55 -174 -84 -265 -32 -98 -60 -210 -70 -275 -22 -142 -40
+-181 -121 -266 -229 -236 -489 -129 -489 201 0 184 34 266 201 489 45 61 88
+127 94 146 50 151 -151 257 -294 155 -26 -19 -68 -49 -93 -67 -67 -47 -172
+-77 -268 -78 -101 0 -123 11 -238 122 -264 253 -432 88 -232 -228 122 -192
+115 -332 -28 -599 -211 -395 -672 -509 -1012 -251 -233 178 -211 312 54 332
+146 11 203 28 323 96 308 174 398 402 260 656 -77 142 -287 250 -427 220z m54
+-368 c114 -58 52 -229 -101 -279 -108 -35 -223 -14 -254 47 -71 136 200 313
+355 232z"/>
+</g>
+<text x="925" y="752" text-anchor="middle" font-family="Instrument Sans, Arial, sans-serif" font-weight="600" font-size="64" letter-spacing="9" fill="currentColor">BOLOGNA</text>
+</svg></a>
+  <nav aria-label="Sezioni">
+    <a href="#banco">Il banco</a><a href="#la-torta">Le torte</a><a href="#domande">Domande</a><a href="#vieni">Dove</a>
+    <a class="cartiglio" href="#ordina"><svg viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true"><path d="M8 2H192C182 18 182 38 192 54H8C18 38 18 18 8 2Z"/></svg>Ordina una torta</a>
+    <button class="apri" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  </nav>
+</header>
+<div id="menu" class="menu" hidden>
+  <nav aria-label="Menu"><a href="#banco">Il banco</a><a href="#la-torta">Le torte</a><a href="#vetrina">Dal banco</a><a href="#domande">Domande</a><a href="#vieni">Dove siamo</a><a href="#ordina">Ordina una torta</a></nav>
+  <a class="menu-tel d" href="tel:+390516446666">051 644 6666</a>
+  <p>Via Saragozza 85/a, Bologna · sotto il portico di San Luca</p>
+</div>
+
+<main>
+  <section class="hero" data-posa="hero" data-ora="notte" aria-label="Neri, panificio e pasticceria">
+    <div class="hero-testo">
+      <h1 class="d"><span><i>Una storia</i></span><span><i><em>infinita.</em></i></span></h1>
+      <p class="testo">Il forno e la pasticceria sotto il portico di San Luca, a due passi da Porta Saragozza. Ogni mattina si ricomincia da capo.</p>
+      <a class="cartiglio pieno" href="#ordina"><svg viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true"><path d="M8 2H192C182 18 182 38 192 54H8C18 38 18 18 8 2Z"/></svg>Ordina una torta</a>
+    </div>
+    <span class="giu"><i></i>Scorri</span>
+  </section>
+
+  <section id="forno" class="manifesto" data-posa="manifesto" data-ora="notte">
+    <p class="sopratitolo rivela">(01) — Il forno</p>
+    <p class="parole"><span>Siamo</span> <span>un</span> <span>forno</span> <span>di</span> <span>quartiere,</span> <span>sotto</span> <span>il</span> <span>portico</span> <span>di</span> <span><em>San</em></span> <span><em>Luca.</em></span> <span>Il</span> <span>pane</span> <span>lo</span> <span>sforniamo</span> <span>la</span> <span>mattina,</span> <span>le</span> <span>paste</span> <span>le</span> <span>trovi</span> <span>al</span> <span>banco,</span> <span>e</span> <span>le</span> <span>torte</span> <span>le</span> <span>facciamo</span> <span>qui</span> <span>dietro,</span> <span>una</span> <span>per</span> <span>una,</span> <span>per</span> <span>la</span> <span>festa</span> <span>di</span> <span><em>qualcuno.</em></span></p>
+    <div class="firma rivela"><svg viewBox="0 0 480 260" aria-hidden="true"><path d="M30 46C100 6 170 46 240 22C310 46 380 6 450 46C418 94 418 166 450 214C380 254 310 214 240 238C170 214 100 254 30 214C62 166 62 94 30 46Z" fill="none" stroke="currentColor" stroke-width="10"/></svg><span>Nadia Neri, al banco dal 1987.</span></div>
+  </section>
+
+  <section id="banco" class="banco" data-posa="via" data-ora="notte">
+    <div class="banco-testa rivela"><p class="sopratitolo">(02) — Il banco</p><h2 class="d">Cosa trovi al <em>banco.</em></h2><p class="testo">Quattro cose, tutte fatte qui dietro.</p></div>
+    <article class="stk ocra" style="--i:0"><div><h3 class="d">Il <em>pane.</em></h3><p class="testo">Sfornato ogni mattina, prima che apra il portico. Passa presto: quello buono finisce.</p><p class="esempi">Pane del giorno · Crescente · Grissini</p></div><figure class="slot piena"><img src="img/banco-pane.jpg" alt="La parete del forno con la scritta «una storia infinita» e gli scaffali del pane" loading="lazy" decoding="async"><svg viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true"><path d="M24 30C90 8 150 30 200 16C250 30 310 8 376 30C356 120 356 380 376 470C310 492 250 470 200 484C150 470 90 492 24 470C44 380 44 120 24 30Z"/></svg></figure></article><article class="stk insegna" style="--i:1"><div><h3 class="d">Le <em>paste.</em></h3><p class="testo">Per la colazione al volo o per il vassoio della domenica.</p><p class="esempi">Cannoncini · Pasticcini · Frollini</p></div><figure class="slot piena"><img src="img/banco-paste.jpg" alt="Cannoncini di sfoglia ripieni di crema" loading="lazy" decoding="async"><svg viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true"><path d="M24 30C90 8 150 30 200 16C250 30 310 8 376 30C356 120 356 380 376 470C310 492 250 470 200 484C150 470 90 492 24 470C44 380 44 120 24 30Z"/></svg></figure></article><article class="stk rosso" style="--i:2"><div><h3 class="d">Le <em>torte.</em></h3><p class="testo">Su ordinazione, una per una, con il nome sopra. Per compleanni, anniversari e tutte le feste.</p><p class="esempi">Alla frutta · Al cioccolato · Col nome sopra</p></div><figure class="slot piena"><img src="img/banco-torte.jpg" alt="Torta alla frutta con fragole, arance, kiwi e mirtilli" loading="lazy" decoding="async"><svg viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true"><path d="M24 30C90 8 150 30 200 16C250 30 310 8 376 30C356 120 356 380 376 470C310 492 250 470 200 484C150 470 90 492 24 470C44 380 44 120 24 30Z"/></svg></figure></article><article class="stk bruno" style="--i:3"><div><h3 class="d">I dolci delle <em>feste.</em></h3><p class="testo">Quelli che tornano una volta l'anno e si aspettano tutto l'anno.</p><p class="esempi">Natale · Halloween · Colombe</p></div><figure class="slot piena"><img src="img/banco-feste.jpg" alt="Tortine e biscotti decorati per Halloween" loading="lazy" decoding="async"><svg viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true"><path d="M24 30C90 8 150 30 200 16C250 30 310 8 376 30C356 120 356 380 376 470C310 492 250 470 200 484C150 470 90 492 24 470C44 380 44 120 24 30Z"/></svg></figure></article>
+  </section>
+
+  <section id="la-torta" class="passi" data-posa="torta" aria-label="La tua torta, in cinque scelte">
+    <div class="fisso">
+      <div class="sx">
+        <p class="testa sopratitolo">(03) — La tua torta, in cinque scelte</p>
+        <ol class="passi-testi">
+          <li class="passo-testo su"><h2 class="d">Quanti <em>siete?</em></h2><p class="testo">Dalla cena in famiglia alla sala piena. Ci dici le persone, alla misura pensiamo noi.</p></li>
+          <li class="passo-testo"><h2 class="d">Cosa c'è <em>dentro.</em></h2><p class="testo">Crema pasticcera, cioccolato, chantilly. Se hai un'idea, chiedi.</p></li>
+          <li class="passo-testo"><h2 class="d">Come la <em>vestiamo.</em></h2><p class="testo">Panna e ciuffi come questa, oppure pasta di zucchero, cuori, numeri.</p></li>
+          <li class="passo-testo"><h2 class="d">Sopra, la <em>frutta.</em></h2><p class="testo">Quella buona del momento, sistemata a mano un pezzo alla volta.</p></li>
+          <li class="passo-testo"><h2 class="d">Il nome, e la <em>ritiri.</em></h2><p class="testo">Scriviamo sopra il nome o gli anni. Tu passi al banco e la porti alla festa.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="vetrina" class="vetrina" data-posa="via" data-ora="notte">
+    <div class="vetrina-testa rivela"><p class="sopratitolo">(04) — Dal banco</p><h2 class="d">Appena <em>sfornato.</em></h2><p class="testo">Trascina, e guarda cosa è uscito dal forno.</p></div>
+    <div class="cv"><div class="cvr"><div class="cvi"><figure class="slot piena"><img src="img/v-frutta.jpg" alt="Torta alla frutta" loading="lazy" decoding="async"><svg viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true"><path d="M24 30C90 8 150 30 200 16C250 30 310 8 376 30C356 120 356 380 376 470C310 492 250 470 200 484C150 470 90 492 24 470C44 380 44 120 24 30Z"/></svg><figcaption>Torta alla frutta</figcaption></figure></div><div class="cvi"><figure class="slot piena"><img src="img/v-fiori.jpg" alt="Torta con crema e fiori" loading="lazy" decoding="async"><svg viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true"><path d="M24 30C90 8 150 30 200 16C250 30 310 8 376 30C356 120 356 380 376 470C310 492 250 470 200 484C150 470 90 492 24 470C44 380 44 120 24 30Z"/></svg><figcaption>Con i fiori</figcaption></figure></div><div class="cvi"><figure class="slot piena"><img src="img/v-bosco.jpg" alt="Torta a strati con crema e frutti di bosco" loading="lazy" decoding="async"><svg viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true"><path d="M24 30C90 8 150 30 200 16C250 30 310 8 376 30C356 120 356 380 376 470C310 492 250 470 200 484C150 470 90 492 24 470C44 380 44 120 24 30Z"/></svg><figcaption>Frutti di bosco</figcaption></figure></div><div class="cvi"><figure class="slot piena"><img src="img/v-cioccolato.jpg" alt="Torta al cioccolato con ciuffi di crema" loading="lazy" decoding="async"><svg viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true"><path d="M24 30C90 8 150 30 200 16C250 30 310 8 376 30C356 120 356 380 376 470C310 492 250 470 200 484C150 470 90 492 24 470C44 380 44 120 24 30Z"/></svg><figcaption>Al cioccolato</figcaption></figure></div><div class="cvi"><figure class="slot piena"><img src="img/v-natale.jpg" alt="Torta al cioccolato decorata per Natale" loading="lazy" decoding="async"><svg viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true"><path d="M24 30C90 8 150 30 200 16C250 30 310 8 376 30C356 120 356 380 376 470C310 492 250 470 200 484C150 470 90 492 24 470C44 380 44 120 24 30Z"/></svg><figcaption>Di Natale</figcaption></figure></div><div class="cvi"><figure class="slot piena"><img src="img/v-canditi.jpg" alt="Tortine con frutta candita e mandorle" loading="lazy" decoding="async"><svg viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true"><path d="M24 30C90 8 150 30 200 16C250 30 310 8 376 30C356 120 356 380 376 470C310 492 250 470 200 484C150 470 90 492 24 470C44 380 44 120 24 30Z"/></svg><figcaption>Coi canditi</figcaption></figure></div><div class="cvi"><figure class="slot piena"><img src="img/v-pasticcini.jpg" alt="Vassoio di pasticcini" loading="lazy" decoding="async"><svg viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true"><path d="M24 30C90 8 150 30 200 16C250 30 310 8 376 30C356 120 356 380 376 470C310 492 250 470 200 484C150 470 90 492 24 470C44 380 44 120 24 30Z"/></svg><figcaption>Pasticcini</figcaption></figure></div><div class="cvi"><figure class="slot piena"><img src="img/v-frollini.jpg" alt="Frollini intinti nel cioccolato" loading="lazy" decoding="async"><svg viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true"><path d="M24 30C90 8 150 30 200 16C250 30 310 8 376 30C356 120 356 380 376 470C310 492 250 470 200 484C150 470 90 492 24 470C44 380 44 120 24 30Z"/></svg><figcaption>Frollini</figcaption></figure></div><div class="cvi"><figure class="slot piena"><img src="img/v-biscotti.jpg" alt="Biscotti con righe di cioccolato" loading="lazy" decoding="async"><svg viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true"><path d="M24 30C90 8 150 30 200 16C250 30 310 8 376 30C356 120 356 380 376 470C310 492 250 470 200 484C150 470 90 492 24 470C44 380 44 120 24 30Z"/></svg><figcaption>Biscotti</figcaption></figure></div></div></div>
+    <div class="cvb"><button type="button" data-d="-1" aria-label="Precedente">←</button><button type="button" data-d="1" aria-label="Successiva">→</button></div>
+  </section>
+
+  <section id="domande" class="domande" data-posa="via" data-ora="ocra">
+    <h2 class="d rivela">Le domande di <em>sempre.</em></h2>
+    <div class="faq rivela"><div class="q on"><button type="button">Con quanto anticipo ordino una torta?<i></i></button><div><p>Meglio qualche giorno prima. Se hai fretta chiama lo stesso: vediamo cosa si può fare.</p></div></div><div class="q"><button type="button">Posso scegliere gusto, forma e scritta?<i></i></button><div><p>Sì. Ci dici quanti siete e cosa festeggi, il resto lo decidiamo insieme.</p></div></div><div class="q"><button type="button">Ho un'allergia o un'intolleranza.<i></i></button><div><p>Dillo quando ordini: ti diciamo con precisione cosa c'è in ogni dolce.</p></div></div><div class="q"><button type="button">Posso prenotare pane e paste?<i></i></button><div><p>Certo, basta una telefonata: te li mettiamo da parte.</p></div></div></div>
+  </section>
+
+  <section id="vieni" class="vieni" data-posa="via" data-ora="rosso">
+    <div class="vieni-testo">
+      <p class="sopratitolo rivela">(05) — Dove</p>
+      <h2 class="d rivela">Vieni a <em>trovarci.</em></h2>
+      <a class="telefono d rivela" href="tel:+390516446666">051 644 6666</a>
+      <div class="colonne rivela">
+        <div><h3>Dove</h3><p>Via Saragozza 85/a<br>Bologna</p></div>
+        <div class="hrs"><h3>Orari</h3><p class="st"><i></i><span class="manca">Da confermare con Nadia</span></p><ul></ul></div>
+        <div class="ig"><h3>Instagram</h3><a class="sotto" href="https://www.instagram.com/panificio_pasticceria_neri/" rel="noopener" target="_blank">@panificio_pasticceria_neri</a></div>
+      </div>
+    </div>
+    <figure class="mappa rivela">
+      <div class="mapi">
+        <div class="mapc"><img src="img/mappa.svg" alt="Mappa: Neri è in via Saragozza 85/a, sotto il portico di San Luca, appena fuori Porta Saragozza" width="1000" height="545" loading="lazy"></div>
+        <span class="ml" style="left:69.27%;top:58.74%">Porta Saragozza</span>
+        <span class="ml ml-sx" style="left:20%;top:44%">← Portico di San Luca</span>
+        <span class="mp" style="left:51.11%;top:50%"><i></i><b>Neri · 85/a</b></span>
+        <a class="mapl" href="https://www.google.com/maps/search/?api=1&amp;query=Panificio+Pasticceria+Neri+via+Saragozza+85%2Fa+Bologna" rel="noopener" target="_blank" aria-label="Apri la posizione in Google Maps"></a>
+      </div>
+      <figcaption><span>Sotto il portico di San Luca, appena fuori Porta Saragozza.</span><a class="sotto" href="https://www.google.com/maps/search/?api=1&amp;query=Panificio+Pasticceria+Neri+via+Saragozza+85%2Fa+Bologna" rel="noopener" target="_blank">Apri in Google Maps</a></figcaption>
+    </figure>
+  </section>
+  <section id="ordina" class="ordina" data-posa="ordina" data-ora="notte" aria-label="Ordina la tua torta">
+    <form id="ord" class="ord-griglia" novalidate>
+      <div class="ord-sx">
+        <p class="sopratitolo rivela">(06) — Ordina</p>
+        <h2 class="d rivela">La tua torta, <em>prenotata.</em></h2>
+        <p class="testo rivela">Le stesse cinque scelte di prima. Mentre scegli, la torta qui accanto si compone. Poi Nadia ti richiama per confermare. Se preferisci, chiama: <a class="sotto" href="tel:+390516446666">051 644 6666</a>.</p>
+<div class="ord-passo rivela"><span class="ord-n">(01)</span><div><h3 id="h-pers">Quanti <em>siete?</em></h3><p class="aiuto">Ci dici le persone, alla misura pensiamo noi.</p></div><div class="ord-campi" role="group" aria-labelledby="h-pers"><div class="conta"><button type="button" data-d="-1" aria-label="Una persona in meno">−</button><output id="o-pers" aria-live="polite">10</output><button type="button" data-d="1" aria-label="Una persona in più">+</button><span>persone</span><input type="hidden" name="persone" value="10"></div></div></div><div class="ord-passo rivela"><span class="ord-n">(02)</span><div><h3 id="h-dentro">Cosa c'è <em>dentro.</em></h3><p class="aiuto">Se hai un'idea diversa, scrivila in fondo.</p></div><div class="ord-campi" role="group" aria-labelledby="h-dentro"><label class="sc"><input type="radio" name="dentro" value="Crema pasticcera"><svg viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true"><path d="M8 2H192C182 18 182 38 192 54H8C18 38 18 18 8 2Z"/></svg><span>Crema pasticcera</span></label><label class="sc"><input type="radio" name="dentro" value="Chantilly"><svg viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true"><path d="M8 2H192C182 18 182 38 192 54H8C18 38 18 18 8 2Z"/></svg><span>Chantilly</span></label><label class="sc"><input type="radio" name="dentro" value="Cioccolato"><svg viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true"><path d="M8 2H192C182 18 182 38 192 54H8C18 38 18 18 8 2Z"/></svg><span>Cioccolato</span></label></div></div><div class="ord-passo rivela"><span class="ord-n">(03)</span><div><h3 id="h-veste">Come la <em>vestiamo.</em></h3><p class="aiuto">Per le forme a cuore o a numero ci sentiamo al telefono.</p></div><div class="ord-campi" role="group" aria-labelledby="h-veste"><label class="sc"><input type="radio" name="veste" value="Panna e ciuffi"><svg viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true"><path d="M8 2H192C182 18 182 38 192 54H8C18 38 18 18 8 2Z"/></svg><span>Panna e ciuffi</span></label><label class="sc"><input type="radio" name="veste" value="Pasta di zucchero"><svg viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true"><path d="M8 2H192C182 18 182 38 192 54H8C18 38 18 18 8 2Z"/></svg><span>Pasta di zucchero</span></label><label class="sc"><input type="radio" name="veste" value="A cuore o a numero"><svg viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true"><path d="M8 2H192C182 18 182 38 192 54H8C18 38 18 18 8 2Z"/></svg><span>A cuore o a numero</span></label></div></div><div class="ord-passo rivela"><span class="ord-n">(04)</span><div><h3 id="h-frutta">Sopra, la <em>frutta.</em></h3><p class="aiuto">Quella buona del momento, sistemata a mano.</p></div><div class="ord-campi" role="group" aria-labelledby="h-frutta"><label class="sc"><input type="radio" name="frutta" value="Frutta di stagione"><svg viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true"><path d="M8 2H192C182 18 182 38 192 54H8C18 38 18 18 8 2Z"/></svg><span>Frutta di stagione</span></label><label class="sc"><input type="radio" name="frutta" value="Frutti di bosco"><svg viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true"><path d="M8 2H192C182 18 182 38 192 54H8C18 38 18 18 8 2Z"/></svg><span>Frutti di bosco</span></label><label class="sc"><input type="radio" name="frutta" value="Niente frutta"><svg viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true"><path d="M8 2H192C182 18 182 38 192 54H8C18 38 18 18 8 2Z"/></svg><span>Niente frutta</span></label></div></div><div class="ord-passo rivela"><span class="ord-n">(05)</span><div><h3 id="h-ritiro">Il nome, e la <em>ritiri.</em></h3><p class="aiuto">Cosa scriviamo sopra, e quando passi al banco.</p></div><div class="ord-campi" role="group" aria-labelledby="h-ritiro"><label class="campo scritta"><span>La scritta sulla torta</span><input name="scritta" maxlength="24" autocomplete="off" placeholder="Auguri Giulia"></label><div class="campo largo"><span id="h-giorno">Il giorno</span><div class="giorni" role="radiogroup" aria-labelledby="h-giorno"></div></div><div class="campo largo"><span id="h-quando">Quando passi</span><div class="ord-campi stretto" role="radiogroup" aria-labelledby="h-quando"><label class="sc"><input type="radio" name="quando" value="Di mattina"><svg viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true"><path d="M8 2H192C182 18 182 38 192 54H8C18 38 18 18 8 2Z"/></svg><span>Di mattina</span></label><label class="sc"><input type="radio" name="quando" value="Di pomeriggio"><svg viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true"><path d="M8 2H192C182 18 182 38 192 54H8C18 38 18 18 8 2Z"/></svg><span>Di pomeriggio</span></label></div></div><label class="campo campo-nome"><span>Il tuo nome</span><input name="nome" required minlength="2" autocomplete="name" placeholder="Nome e cognome"></label><label class="campo campo-tel"><span>Il telefono</span><input name="tel" type="tel" required autocomplete="tel" inputmode="tel" placeholder="Ti chiamiamo qui"></label><div class="campo largo"><button class="altro" type="button" aria-expanded="false">+ Allergie o richieste</button><label class="note" hidden><span class="vh">Allergie o richieste</span><textarea name="note" rows="3" placeholder="Intolleranze, un colore, un'idea per la decorazione…"></textarea></label></div></div></div>
+      </div>
+      <div class="ord-dx">
+        <div class="biglietto" aria-live="polite">
+          <div class="big-testa"><span>Neri · Via Saragozza 85/a</span><span>Su ordinazione</span></div>
+          <p class="big-tit">Torta per <b id="b-pers">10</b> persone</p>
+          <dl class="big-righe">
+            <div><dt>Dentro</dt><dd id="b-dentro">—</dd></div>
+            <div><dt>Fuori</dt><dd id="b-veste">—</dd></div>
+            <div><dt>Sopra</dt><dd id="b-frutta">—</dd></div>
+            <div><dt>Scritta</dt><dd id="b-scritta">—</dd></div>
+            <div><dt>Ritiro</dt><dd id="b-ritiro">—</dd></div>
+            <div><dt>A nome di</dt><dd id="b-chi">—</dd></div>
+          </dl>
+          <button class="cartiglio pieno" type="submit"><svg viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true"><path d="M8 2H192C182 18 182 38 192 54H8C18 38 18 18 8 2Z"/></svg>Manda l'ordine</button>
+          <p class="big-err" role="alert"></p>
+          <p class="big-nota" id="b-nota">Nessun pagamento online. Nadia ti richiama per confermare.</p>
+          <div class="timbro" aria-hidden="true"><svg viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true"><path d="M8 2H192C182 18 182 38 192 54H8C18 38 18 18 8 2Z"/></svg><span>Prenotata</span></div>
+        </div>
+      </div>
+    </form>
+  </section>
+</main>
+
+<footer class="piede" data-posa="piede" data-ora="notte">
+  <div class="gigante" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -20 1890 1190" aria-hidden="true" focusable="false">
+<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<path d="M72,140 C140,192 230,192 330,166 C480,122 620,34 790,16 C860,9 900,7 925,7 C950,7 990,9 1060,16 C1230,34 1370,122 1520,166 C1620,192 1710,192 1778,140" stroke-width="22"/><path d="M10,252 C120,290 230,318 330,300 C470,272 560,182 700,156 C800,136 870,128 925,128 C980,128 1050,136 1150,156 C1290,182 1380,272 1520,300 C1620,318 1730,290 1840,252" stroke-width="32"/>
+<path d="M10,252 C60,330 104,460 112,600 C118,720 98,820 74,866 C140,930 330,960 470,1010 C620,1065 790,1100 925,1100 C1060,1100 1230,1065 1380,1010 C1520,960 1710,930 1776,866 C1752,820 1732,720 1738,600 C1746,460 1790,330 1840,252" stroke-width="32"/><path d="M98,318 C140,410 178,520 180,640 C182,740 165,810 138,846 C200,862 330,880 460,930 C620,995 790,1050 925,1050 C1060,1050 1230,995 1390,930 C1520,880 1650,862 1712,846 C1685,810 1668,740 1670,640 C1672,520 1710,410 1752,318" stroke-width="20"/><path d="M182,346 C220,430 246,520 248,630 C250,710 246,760 262,792 C330,800 430,830 520,880 C660,960 800,1010 925,1012 C1050,1010 1190,960 1330,880 C1420,830 1520,800 1588,792 C1604,760 1600,710 1602,630 C1604,520 1630,430 1668,346" stroke-width="30"/></g>
+<g fill="currentColor" transform="translate(0.000000,1152.000000) scale(0.100000,-0.100000)">
+<path d="M9565 8864 c-153 -78 -316 -221 -465 -409 -64 -80 -327 -543 -363
+-640 -15 -38 -52 -115 -82 -170 -98 -176 -165 -336 -250 -597 -113 -348 -192
+-349 -290 -4 -21 70 -51 160 -67 200 -55 132 -67 176 -94 354 -31 206 -29 399
+7 640 41 285 3 438 -117 471 -137 38 -225 -136 -203 -400 17 -215 -6 -478 -82
+-919 -59 -347 -211 -818 -326 -1012 -28 -46 -72 -122 -98 -171 -27 -48 -73
+-115 -102 -150 -30 -34 -87 -102 -127 -152 -271 -331 -595 -477 -946 -425
+-145 21 -265 149 -287 305 -18 136 169 310 362 335 44 6 106 22 138 36 62 27
+103 26 114 -3 10 -25 -32 -53 -78 -53 -143 0 -169 -245 -31 -291 108 -37 227
+-5 387 102 308 206 315 405 20 545 -311 149 -859 -48 -1093 -393 -61 -90 -66
+-529 -7 -606 83 -109 268 -219 400 -238 308 -44 639 4 786 114 372 278 435
+344 667 697 165 251 239 388 291 545 71 217 110 285 160 285 59 0 118 -96 166
+-270 15 -52 51 -167 81 -255 87 -256 94 -298 103 -555 9 -283 36 -357 148
+-406 142 -62 210 73 178 348 -25 211 -2 477 60 678 14 47 37 130 50 185 13 55
+42 152 64 215 22 63 52 157 66 208 15 52 46 140 70 196 24 57 55 148 71 202
+15 54 51 146 79 204 29 58 65 138 80 178 15 41 53 108 87 155 33 45 85 120
+115 167 87 134 127 182 200 240 37 30 109 94 159 141 131 124 195 154 329 154
+224 0 361 -137 359 -360 -2 -308 -160 -463 -348 -344 -195 123 -288 119 -303
+-14 -25 -219 303 -393 570 -303 310 104 491 521 368 849 -70 185 -156 282
+-331 372 -144 73 -516 84 -645 19z M12255 8074 c-192 -99 -110 -344 115 -344
+184 0 268 186 138 307 -55 52 -188 71 -253 37z M9535 7053 c-416 -88 -394 -76
+-575 -318 -191 -254 -220 -325 -220 -545 0 -365 144 -636 403 -758 383 -182
+367 -177 545 -168 462 23 739 211 877 594 23 64 59 152 79 194 20 43 48 108
+62 145 67 178 175 152 158 -37 -37 -402 143 -703 463 -774 147 -33 191 -23
+438 97 240 116 247 117 440 40 209 -83 262 -87 536 -38 250 45 259 51 259 172
+0 115 -10 121 -184 107 -244 -20 -357 -1 -479 80 -130 86 -158 192 -104 382
+14 49 31 116 37 149 7 33 28 110 48 170 55 172 44 249 -47 306 -129 82 -253 8
+-312 -186 -17 -55 -55 -174 -84 -265 -32 -98 -60 -210 -70 -275 -22 -142 -40
+-181 -121 -266 -229 -236 -489 -129 -489 201 0 184 34 266 201 489 45 61 88
+127 94 146 50 151 -151 257 -294 155 -26 -19 -68 -49 -93 -67 -67 -47 -172
+-77 -268 -78 -101 0 -123 11 -238 122 -264 253 -432 88 -232 -228 122 -192
+115 -332 -28 -599 -211 -395 -672 -509 -1012 -251 -233 178 -211 312 54 332
+146 11 203 28 323 96 308 174 398 402 260 656 -77 142 -287 250 -427 220z m54
+-368 c114 -58 52 -229 -101 -279 -108 -35 -223 -14 -254 47 -71 136 200 313
+355 232z"/>
+</g>
+<text x="925" y="752" text-anchor="middle" font-family="Instrument Sans, Arial, sans-serif" font-weight="600" font-size="64" letter-spacing="9" fill="currentColor">BOLOGNA</text>
+</svg></div>
+  <div class="righe">
+    <span>Panificio Pasticceria Neri · Via Saragozza 85/a, Bologna · <span class="manca">P.IVA da inserire</span></span>
+    <nav aria-label="Piede"><a href="https://www.instagram.com/panificio_pasticceria_neri/" rel="noopener" target="_blank">Instagram</a><a href="#">Torna su</a></nav>
+    <small class="credito">Mappa © OpenStreetMap</small>
+  </div>
+</footer>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="js/scena.js?v=1797191969"></script>
+</body>
+</html>
