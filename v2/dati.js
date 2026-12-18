@@ -79,7 +79,7 @@ window.NERI = {
     ['Torte', 'Fate torte a tema o con i numeri?', 'Sì, ne abbiamo fatte con i numeri, a forma di pallone, con i fiori, per Halloween. Portaci un’idea o una foto e ti diciamo cosa si può fare.'],
     ['Torte', 'Come ordino una torta?', 'Chiamaci allo 051 644 6666 o passa al banco. Se vuoi puoi prepararti l’ordine qui sul sito, così al telefono hai già tutto scritto.'],
     ['Negozio', 'Si può fare colazione da voi?', 'Sì, al banco o ai tavolini fuori, sotto il portico. Dentro c’è anche una saletta.'],
-    ['Negozio', 'Avete anche il salato?', 'Sì, abbiamo rustici, pizzette e mozzarella in carrozza.'],
+    ['Negozio', 'Avete anche il salato?', 'Sì, c’è anche il salato. Guarda cosa c’è oggi al banco.'],
     ['Negozio', 'Come so cosa c’è dentro un dolce?', 'Chiedi al banco, ti diciamo ingredienti e allergeni di ogni dolce.']
   ]
 };

@@ -88,7 +88,6 @@ if ($('#categorie')) {
   $('#categorie').innerHTML = D.banco.map((c, i) => `<section class="sch ${col[i % col.length]}${c.foto ? '' : ' solo'}" id="${c.id}" style="--i:${i}"><div class="sch-in">
     <div class="sch-tx">
       <div>
-        <span class="num">${i + 1} di ${D.banco.length}</span>
         <h2>${c.nome}</h2>
       </div>
       <div class="sch-giu">
@@ -140,7 +139,6 @@ if ($('#anno')) {
       <span class="q">${i === 0 ? `<b>${ora ? 'Adesso' : 'La prossima'}</b>` : ''}${x.quando}</span>
       <div>
         <h2>${x.n}</h2>
-        <p>${x.dolci.map((s, j) => esc(j ? s[0].toLowerCase() + s.slice(1) : s)).join(' e ')}.</p>
         ${i === 0 ? `<div class="fila-b"><a class="btn giallo" href="tel:+390516446666">Prenota al telefono <span class="fr">→</span></a><a class="btn chiaro" href="ordina.html">Ordina una torta</a></div>` : ''}
       </div>
     </div>
@@ -155,7 +153,7 @@ if ($('#anno')) {
 /* ================= DOVE + DOMANDE ================= */
 if ($('#faq')) {
   const FC = ['Tutte', ...new Set(D.faq.map(f => f[0]))];
-  $('#filtri').innerHTML = FC.map((c, i) => `<button role="tab" aria-selected="${i === 0}" data-c="${c}">${c}<sup>${c === 'Tutte' ? D.faq.length : D.faq.filter(f => f[0] === c).length}</sup></button>`).join('');
+  const fl = $('#filtri'); if (fl) fl.innerHTML = FC.map((c, i) => `<button role="tab" aria-selected="${i === 0}" data-c="${c}">${c}<sup>${c === 'Tutte' ? D.faq.length : D.faq.filter(f => f[0] === c).length}</sup></button>`).join('');
   $('#faq').innerHTML = D.faq.map((f, i) => `<div class="dom${i === 0 ? ' aperta' : ''}" data-c="${f[0]}">
     <button type="button" aria-expanded="${i === 0}">${esc(f[1])}<i></i></button>
     <div class="risp"><div><p>${esc(f[2])}</p></div></div></div>`).join('');
@@ -164,7 +162,7 @@ if ($('#faq')) {
     const d = b.parentNode, ap = !d.classList.contains('aperta');
     d.classList.toggle('aperta', ap); b.setAttribute('aria-expanded', ap);
   });
-  $('#filtri').addEventListener('click', e => {
+  if (fl) fl.addEventListener('click', e => {
     const t = e.target.closest('button'); if (!t) return;
     $$('#filtri button').forEach(b => b.setAttribute('aria-selected', b === t));
     $$('.dom').forEach(d => d.classList.toggle('nascosta', t.dataset.c !== 'Tutte' && d.dataset.c !== t.dataset.c));
@@ -223,8 +221,29 @@ if ($('#ordina')) {
     catch { $('#copia').textContent = 'Selezionalo e copialo'; }
     setTimeout(() => { $('#copia').textContent = 'Copia il testo'; }, 2200);
   });
+
+  /* una domanda alla volta */
+  const fm = $('#ordina'), pf = [...fm.querySelectorAll('.passo-f, .riep')]; let ps = 0;
+  fm.classList.add('uno');
+  fm.insertAdjacentHTML('afterbegin', '<div class="avanz"><i></i></div>');
+  fm.insertAdjacentHTML('beforeend', '<div class="av-ind"><button type="button" class="btn vuoto" id="ind">Indietro</button><button type="button" class="btn pieno" id="av">Avanti <span class="fr">→</span></button></div>');
+  function passo(n, muovi) {
+    ps = Math.max(0, Math.min(pf.length - 1, n));
+    pf.forEach((el, i) => el.classList.toggle('ora', i === ps));
+    $('#ind').hidden = ps === 0; $('#av').hidden = ps === pf.length - 1;
+    $('.avanz i').style.transform = `scaleX(${(ps + 1) / pf.length})`;
+    if (!muovi) return;
+    if (gs) gsap.fromTo(pf[ps], { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: .45, ease: 'power3.out' });
+    const c = pf[ps].querySelector('input'); if (c && matchMedia('(hover:hover)').matches) c.focus({ preventScroll: true });
+  }
+  $('#av').addEventListener('click', () => passo(ps + 1, true));
+  $('#ind').addEventListener('click', () => passo(ps - 1, true));
+  fm.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); passo(ps + 1, true); } });
+  passo(0);
 }
 
+const sg = $('.segno');
+if (sg) $('.logo').addEventListener('mouseenter', () => { sg.classList.remove('va'); sg.getBoundingClientRect(); sg.classList.add('va'); });
 /* ---------- piede: marchio da mordere ---------- */
 function maschera(el, lista) {
   const g = lista.map(b => `radial-gradient(circle at ${b.x}% ${b.y}%, transparent ${b.r}px, #000 ${b.r + 1}px)`).join(',');
@@ -295,5 +314,11 @@ if ($('#mappa')) {
   gsap.from('#percorso', { attr: { d: 'M511 272 L511 272' }, duration: 1.2, delay: .4, ease: 'power2.inOut', scrollTrigger: { trigger: '#mappa', start: 'top 75%' } });
 }
 if ($('#bandiera')) gsap.from('.bandiera', { scaleY: 0, transformOrigin: '0 100%', duration: .6, delay: .5, ease: 'back.out(2)' });
-gsap.from('.marchio', { y: 100, opacity: 0, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: '.marchio', start: 'top 95%' } });
+// la scheda del marchio si alza mentre arrivi in fondo, poi segue il mouse
+gsap.fromTo('.targa-s', { rotationX: 38, y: 60 }, { rotationX: 0, y: 0, ease: 'none', scrollTrigger: { trigger: '.marchio', start: 'top bottom', end: 'bottom 96%', scrub: .6 } });
+if (matchMedia('(hover:hover)').matches) {
+  const ca = $('#targa'), rx = gsap.quickTo(ca, 'rotationX', { duration: .6, ease: 'power3.out' }), ry = gsap.quickTo(ca, 'rotationY', { duration: .6, ease: 'power3.out' });
+  $('#marchio').addEventListener('pointermove', e => { const r = ca.getBoundingClientRect(); rx(-((e.clientY - r.top) / r.height - .5) * 16); ry(((e.clientX - r.left) / r.width - .5) * 20); });
+  $('#marchio').addEventListener('pointerleave', () => { rx(0); ry(0); });
+}
 })();
