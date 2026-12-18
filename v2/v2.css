@@ -53,10 +53,10 @@ input{font:inherit;color:inherit}
 .top.vetro{padding-top:10px;padding-bottom:10px}
 .top.vetro .logo img{height:44px}
 .logo img{height:54px;width:auto}
-.nav{display:flex;gap:4px;background:var(--latte);padding:6px;border-radius:99px;box-shadow:0 6px 24px -10px rgba(42,26,18,.25)}
-.nav a{padding:9px 18px;border-radius:99px;font-weight:500;font-size:15.5px;transition:background .2s}
-.nav a:hover{background:var(--crema)}
-.nav a[aria-current=page]{background:var(--bruno);color:var(--latte)}
+.nav{display:flex;gap:34px}
+.nav a{position:relative;padding:8px 0;font-weight:600;font-size:16.5px}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;border-radius:2px;background:var(--bordeaux);transform:scaleX(0);transform-origin:left;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.nav a:hover::after,.nav a[aria-current=page]::after{transform:scaleX(1)}
 .top .dx{display:flex;align-items:center;gap:10px}
 .menu-btn{display:none;align-items:center;gap:10px;background:var(--latte);border-radius:99px;padding:11px 18px;font-weight:600;font-size:15px;box-shadow:0 6px 24px -10px rgba(42,26,18,.25)}
 .menu-btn i{width:18px;height:10px;border-top:1.5px solid currentColor;border-bottom:1.5px solid currentColor}
