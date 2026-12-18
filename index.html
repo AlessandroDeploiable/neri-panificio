@@ -31,6 +31,12 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
 main,footer{position:relative}
 .barra{transition:transform .5s cubic-bezier(.2,.7,.1,1)}
 .barra.nascosta{transform:translateY(-110%)}
+/* scorrendo, logo e menu stanno dentro una striscia piena: il testo ci passa sotto, mai sopra il logo */
+.barra::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--bg);border-bottom:1px solid var(--riga);opacity:0;transition:opacity .25s}
+.barra.striscia::before{opacity:1}
+.barra,.barra .logo svg{transition:transform .5s cubic-bezier(.2,.7,.1,1),padding .3s,width .3s}
+.barra.striscia{padding-top:9px;padding-bottom:9px}
+.barra.striscia .logo svg{width:74px}
 
 /* barra */
 .barra{position:fixed;top:0;left:0;right:0;z-index:10;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:20px;padding:16px var(--pad);color:var(--fg)}
@@ -87,7 +93,7 @@ body.menu-on{overflow:hidden}
 
 /* 2 · il forno */
 .manifesto{min-height:190svh;padding:24svh var(--pad) 30svh}
-.parole{font-family:var(--d);font-weight:700;font-size:clamp(30px,4.2vw,66px);line-height:.98;letter-spacing:-.03em;max-width:min(17em,72vw)}
+.parole{font-family:var(--d);font-weight:700;font-size:clamp(30px,4.2vw,66px);line-height:.98;letter-spacing:-.03em;max-width:min(14em,56vw)}
 .parole span{opacity:.16;transition:opacity .2s linear}
 .firma{margin-top:52px;font:500 13px/1.4 var(--m);display:flex;gap:16px;align-items:center}
 .firma svg{width:54px;flex:none;color:var(--oro)}
@@ -211,6 +217,7 @@ body.menu-on{overflow:hidden}
 @media (max-width:767px){
   body{font-size:17px}
   .barra .logo svg{width:76px}
+  .barra.striscia .logo svg{width:64px}
   .cartiglio{padding:12px 24px;font-size:13px}
   .hero{justify-content:flex-start;padding-top:120px}
   .hero h1{font-size:17vw}
@@ -470,6 +477,6 @@ body.menu-on{overflow:hidden}
 
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/lenis.min.js"></script>
-<script src="js/scena.js?v=1797193890"></script>
+<script src="js/scena.js?v=1797193893"></script>
 </body>
 </html>
