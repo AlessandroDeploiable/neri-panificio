@@ -72,7 +72,7 @@ input{font:inherit;color:inherit}
 /* --------- apertura (home) --------- */
 .hero{position:relative;height:100svh;min-height:680px;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:104px var(--pad) 34px}
 .hero .fondo{position:absolute;inset:-40px;background:url(img/vetrina-fondo.jpg) center/cover;filter:blur(22px) saturate(1.05);transform:scale(1.05)}
-.hero .velo{position:absolute;inset:0;background:linear-gradient(180deg,rgba(246,239,226,.72),rgba(246,239,226,.55) 45%,rgba(246,239,226,.9))}
+.hero .velo{position:absolute;inset:0;background:linear-gradient(180deg,rgba(241,214,124,.8),rgba(241,214,124,.58) 45%,rgba(241,214,124,.88))}
 .hero .tit{position:relative;z-index:2;text-align:center;font-family:var(--d);font-weight:var(--dw);letter-spacing:-.04em;line-height:.92;font-size:clamp(60px,8.4vw,140px)}
 .hero .tit span{color:var(--bordeaux)}
 .hero .scatto{position:relative;z-index:3;flex:1 1 0;min-height:0;aspect-ratio:4/3;max-width:100%;margin:30px auto 26px;transform:rotate(-1.5deg)}
@@ -388,7 +388,9 @@ fieldset{border:0;min-width:0;margin:0}
   .hero .scatto{flex:none;margin:30px auto 34px;width:100%}
   .hero .scatto img,.hero .scatto::before{border-radius:20px}
   .hero .scatto img{border-width:6px}
-  .hero .tit{font-size:17.5vw;text-align:left;align-self:stretch}
+  .hero .tit{font-size:17.5vw;text-align:center;align-self:stretch}
+  .hero .basso{align-items:center;text-align:center}
+  .hero .basso .fila{justify-content:center}
   .hero .basso .fila .btn{padding:13px 20px;font-size:15px}
   .nastro figure{width:220px}.nastro img{width:220px;height:270px}
   .galleria{columns:2;column-gap:10px}
