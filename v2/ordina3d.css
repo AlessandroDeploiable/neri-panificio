@@ -123,3 +123,9 @@
 }
 .p3d .top::before{background:var(--crema)}
 #ord .conti{white-space:nowrap}
+
+/* torta o vassoio: lo scambio in cima alle domande */
+#ord .quale{display:flex;flex-wrap:wrap;gap:8px 26px;margin:0 0 26px;font-size:15px}
+#ord .quale a{color:#D9C9B4;text-decoration:none;padding-bottom:5px;border-bottom:1px solid transparent;transition:color .3s}
+#ord .quale a:hover{color:var(--crema)}
+#ord .quale a[aria-current]{color:var(--giallo);border-color:var(--giallo)}
