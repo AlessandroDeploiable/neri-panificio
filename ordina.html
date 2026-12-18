@@ -165,7 +165,7 @@ button.cartiglio{background:none;border:0;cursor:pointer;-webkit-appearance:none
 .biglietto .cartiglio{margin-top:22px;width:100%;padding:18px 20px;font-size:14px}
 .biglietto .cartiglio:disabled{cursor:default}
 .big-nota{font:500 12px/1.5 var(--m);text-transform:uppercase;opacity:.6;margin-top:14px}
-.timbro{position:absolute;right:18px;top:84px;mix-blend-mode:multiply;display:grid;place-items:center;padding:12px 26px;color:var(--rosso);transform:rotate(-9deg) scale(1.6);opacity:0;pointer-events:none;transition:transform .5s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+.timbro{position:absolute;right:18px;top:84px;mix-blend-mode:multiply;display:grid;place-items:center;padding:12px 26px;color:var(--rosso);transform-origin:100% 50%;transform:rotate(-9deg) scale(1.6);opacity:0;pointer-events:none;transition:transform .5s cubic-bezier(.3,1.6,.5,1),opacity .2s}
 .timbro svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .timbro path{fill:none;stroke:currentColor;stroke-width:2.5;vector-effect:non-scaling-stroke}
 .timbro span{font-family:var(--d);font-weight:800;font-stretch:125%;text-transform:uppercase;font-size:20px;letter-spacing:.01em}
@@ -212,6 +212,11 @@ button.cartiglio{background:none;border:0;cursor:pointer;-webkit-appearance:none
 @media (prefers-reduced-motion:reduce){
   .rivela{opacity:1;transform:none;transition:none}
 }
+/* il selettore in cima: torta, vassoio o biscotti */
+.quale{display:flex;flex-wrap:wrap;gap:8px 26px;margin:0 0 24px;font-size:15px}
+.quale a{color:inherit;text-decoration:none;opacity:.6;padding-bottom:5px;border-bottom:1px solid transparent;transition:opacity .3s}
+.quale a:hover{opacity:1}
+.quale a[aria-current]{opacity:1;color:var(--insegna);border-color:var(--insegna)}
 </style>
 </head>
 <body data-pagina="ordina">
@@ -275,6 +280,7 @@ button.cartiglio{background:none;border:0;cursor:pointer;-webkit-appearance:none
   </div>
 
   <form id="ord" class="pannello" novalidate>
+    <p class="quale"><a href="ordina.html" aria-current="page">Una torta</a><a href="vassoio.html">Un vassoio di pasticcini</a><a href="biscotti.html">I biscotti</a></p>
     <div class="avanz"><span><b id="a-n">01</b> / <span id="a-tot">08</span></span><ol aria-hidden="true"></ol><span class="vh" id="a-dove" aria-live="polite"></span></div>
 
     <fieldset class="passo" data-passo="persone">
@@ -348,6 +354,6 @@ button.cartiglio{background:none;border:0;cursor:pointer;-webkit-appearance:none
 </main>
 
 <script src="vendor/gsap.min.js"></script>
-<script src="js/scena.js?v=17"></script>
+<script src="js/scena.js?v=18"></script>
 </body>
 </html>
