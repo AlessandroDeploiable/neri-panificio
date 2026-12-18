@@ -35,9 +35,9 @@ window.NERI = {
 
   /* torte su ordinazione: i gusti (per la pagina torte e per ordina) */
   torte: [
-    { id: 'frutta', nome: 'Crostata di frutta', foto: 'img/foto/crostata.jpg', ritaglio: 'img/torta-frutta.png' },
-    { id: 'amarene', nome: 'Cioccolato e amarene', foto: 'img/foto/torta-amarene.jpg', ritaglio: 'img/torta-amarene.png' },
-    { id: 'bosco', nome: 'Red velvet ai frutti di bosco', foto: 'img/foto/red-velvet.jpg', ritaglio: 'img/torta-bosco.png' },
+    { id: 'frutta', nome: 'Crostata di frutta', foto: 'img/foto/crostata.jpg', ritaglio: 'img/torta-frutta.webp' },
+    { id: 'amarene', nome: 'Cioccolato e amarene', foto: 'img/foto/torta-amarene.jpg', ritaglio: 'img/torta-amarene.webp' },
+    { id: 'bosco', nome: 'Red velvet ai frutti di bosco', foto: 'img/foto/red-velvet.jpg', ritaglio: 'img/torta-bosco.webp' },
     { id: 'fiori', nome: 'Torta con i fiori', foto: 'img/torta-fiori.jpg' },
     { id: 'cioccolato', nome: 'Torta al cioccolato', foto: 'img/foto/torta-cioccolato.jpg' }
   ],
@@ -67,10 +67,10 @@ window.NERI = {
   /* recensioni vere da Google (testo copiato, non riscritto) */
   google: { voto: '4,1', quante: 106 },
   recensioni: [
-    { t: 'Forno pasticceria fantastico!!! Dolci buonissimi e veramente gustosi, vastissima la possibilità di scelta fra torte, biscotti e pasticcini!', chi: 'Riccardo', dolce: 'torta-frutta.png' },
-    { t: 'Posto che per quello che offre dovrebbe avere minimo 5 stelle.', chi: 'Antoine', dolce: 'torta-bosco.png' },
-    { t: 'Pasta e cappuccino squisiti ad un prezzo anche fin troppo giusto.', chi: '', dolce: 'mezzelune.png' },
-    { t: 'Le ragazze che ci lavorano sono sempre super gentili.', chi: 'Isabella', dolce: 'pistacchio.png' }
+    { t: 'Forno pasticceria fantastico!!! Dolci buonissimi e veramente gustosi, vastissima la possibilità di scelta fra torte, biscotti e pasticcini!', chi: 'Riccardo', dolce: 'torta-frutta.webp' },
+    { t: 'Posto che per quello che offre dovrebbe avere minimo 5 stelle.', chi: 'Antoine', dolce: 'torta-bosco.webp' },
+    { t: 'Pasta e cappuccino squisiti ad un prezzo anche fin troppo giusto.', chi: '', dolce: 'mezzelune.webp' },
+    { t: 'Le ragazze che ci lavorano sono sempre super gentili.', chi: 'Isabella', dolce: 'pistacchio.webp' }
   ],
 
   /* domande frequenti: [gruppo, domanda, risposta] */

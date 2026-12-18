@@ -68,7 +68,7 @@ function festaVicina() {
 /* ================= HOME ================= */
 if ($('#avviso')) {
   const { f, ora } = festaVicina();
-  $('#avviso').textContent = ora ? `${f.quando} · i dolci di ${f.n}` : `Prossima festa · ${f.n}, ${f.quando.toLowerCase()}`;
+  $('#avviso').textContent = ora ? `${f.quando} · I dolci di ${f.n}` : `Prossima festa · ${f.n}, ${f.quando.toLowerCase()}`;
 }
 if ($('#nastro')) {
   const fig = D.lavori.map(l => `<figure><img src="${l.f}" alt="${esc(l.t)}" loading="lazy"><figcaption>${esc(l.t)}</figcaption></figure>`).join('');
@@ -264,7 +264,12 @@ $$('.conto b').forEach(b => {
   const n = +b.dataset.n, d = +(b.dataset.d || 0), s = b.dataset.s || '', o = { v: 0 };
   gsap.to(o, { v: n, duration: 1.6, ease: 'power2.out', scrollTrigger: { trigger: b, start: 'top 90%' }, onUpdate: () => { b.textContent = o.v.toFixed(d).replace('.', ',') + s; } });
 });
-if ($('.conti')) gsap.from('.conto img', { y: -60, opacity: 0, rotate: -20, duration: .9, stagger: .1, ease: 'bounce.out', scrollTrigger: { trigger: '.conti', start: 'top 85%' } });
+// il portico si disegna mentre si scende, dalla porta verso San Luca
+if ($('.salita')) {
+  $$('.salita path').forEach(p => { const l = p.getTotalLength(); p.style.strokeDasharray = l; p.style.strokeDashoffset = l; });
+  gsap.to('.salita path', { strokeDashoffset: 0, ease: 'none', stagger: .08, scrollTrigger: { trigger: '.salita', start: 'top 90%', end: 'center 55%', scrub: .6 } });
+  gsap.from('.salita .qui', { scale: 0, transformOrigin: 'center', duration: .6, ease: 'back.out(3)', scrollTrigger: { trigger: '.salita', start: 'top 75%' } });
+}
 if ($('#mappa')) {
   gsap.from('.pin', { y: -40, opacity: 0, duration: .7, stagger: .2, ease: 'bounce.out', scrollTrigger: { trigger: '#mappa', start: 'top 75%' } });
   gsap.from('#percorso', { attr: { d: 'M511 272 L511 272' }, duration: 1.2, delay: .4, ease: 'power2.inOut', scrollTrigger: { trigger: '#mappa', start: 'top 75%' } });

@@ -136,7 +136,11 @@ input{font:inherit;color:inherit}
 .conti{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--bruno);margin-top:10px}
 .conto{position:relative;padding:34px 22px 10px;border-left:2px solid var(--bruno)}
 .conto:first-child{border-left:0;padding-left:0}
-.conto img{position:absolute;right:16px;top:-58px;height:92px;width:auto;filter:drop-shadow(0 12px 10px rgba(42,26,18,.3))}
+.salita{margin:30px 0 0;color:var(--bruno)}
+.salita svg{display:block;width:100%;height:auto;overflow:visible}
+.salita .qui{fill:var(--bordeaux);stroke:none}
+.salita figcaption{display:flex;justify-content:space-between;gap:16px;margin:14px 0 26px;font-family:var(--m);font-size:14px}
+.salita figcaption i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--bordeaux);margin-right:8px;vertical-align:1px}
 .conto b{font-weight:var(--dw);display:block;font-family:var(--d);font-size:clamp(54px,6.4vw,104px);line-height:1;letter-spacing:-.04em}
 .conto span{font-family:var(--m);font-size:14px}
 
@@ -373,7 +377,8 @@ fieldset{border:0;min-width:0;margin:0}
   .rec{min-height:0}
   .conti{grid-template-columns:1fr}
   .conto{border-left:0;padding:22px 0 18px;border-bottom:2px solid var(--bruno)}
-  .conto img{height:70px;top:20px}
+  .salita{margin-top:40px}
+  .salita path{vector-effect:non-scaling-stroke;stroke-width:1.5px}
   .hero{height:auto;min-height:0;padding:96px var(--pad) 34px}
   .hero .scatto{flex:none;margin:26px auto 30px;width:70vw}
   .hero .scatto img{width:100%;height:auto}
