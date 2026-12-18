@@ -46,8 +46,12 @@ input{font:inherit;color:inherit}
 .fila{display:flex;flex-wrap:wrap;gap:12px}
 
 /* --------- testata --------- */
-.top{position:fixed;inset:0 0 auto;z-index:50;padding:18px var(--pad);display:flex;align-items:center;justify-content:space-between;gap:20px;transition:transform .4s}
-.top.su{transform:translateY(-110%)}
+.top{position:fixed;inset:0 0 auto;z-index:50;padding:18px var(--pad);display:flex;align-items:center;justify-content:space-between;gap:20px}
+.top::before{content:"";position:absolute;inset:0;z-index:-1;background:color-mix(in srgb,var(--crema) 84%,transparent);-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4);border-bottom:1px solid color-mix(in srgb,var(--bruno) 10%,transparent);opacity:0;transition:opacity .3s}
+.top.vetro::before{opacity:1}
+.top,.logo img{transition:padding .3s,height .3s}
+.top.vetro{padding-top:10px;padding-bottom:10px}
+.top.vetro .logo img{height:44px}
 .logo img{height:54px;width:auto}
 .nav{display:flex;gap:4px;background:var(--latte);padding:6px;border-radius:99px;box-shadow:0 6px 24px -10px rgba(42,26,18,.25)}
 .nav a{padding:9px 18px;border-radius:99px;font-weight:500;font-size:15.5px;transition:background .2s}

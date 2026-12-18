@@ -30,10 +30,9 @@ document.addEventListener('click', e => {
   lenis ? lenis.scrollTo(t, { offset: -70 }) : (t === 0 ? scrollTo(0, 0) : t.scrollIntoView());
 });
 
-/* testata che sparisce scendendo */
-let ultimo = 0;
+/* testata: scendendo diventa una fascia di vetro, così il logo non va sopra i testi */
 addEventListener('scroll', () => {
-  const y = scrollY; $('#top').classList.toggle('su', y > 300 && y > ultimo); ultimo = y;
+  $('#top').classList.toggle('vetro', scrollY > 30);
 }, { passive: true });
 
 /* menu sul telefono */
@@ -76,7 +75,7 @@ if ($('#nastro')) {
 }
 if ($('#recs')) {
   $('#recs').innerHTML = D.recensioni.map((r, i) => `<figure class="rec c${i % 4}">
-    ${r.dolce ? `<img class="dolce" src="img/${r.dolce}" alt="" loading="lazy">` : ''}
+    
     <span class="virg" aria-hidden="true">«</span>
     <blockquote><p>${esc(r.t)}</p></blockquote>
     <figcaption><span class="av" aria-hidden="true">${r.chi ? esc(r.chi[0]) : '★'}</span><span><b>${r.chi ? esc(r.chi) : 'Recensione anonima'}</b><small>su Google</small></span></figcaption>
