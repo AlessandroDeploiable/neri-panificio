@@ -22,7 +22,7 @@ window.NERI = {
     { id: 'pasticcini', nome: 'Pasticcini', riga: 'Ne prendi uno per assaggiare, poi torni per il vassoio.',
       foto: 'img/foto/mignon.jpg', pos: 'center 30%', alt: 'Mignon alla fragola, al pistacchio e al cioccolato',
       voci: [{ n: 'Mignon assortiti' }, { n: 'Coppette al pistacchio' }, { n: 'Tortine alla frutta candita' }] },
-    { id: 'biscotti', nome: 'Biscotti', riga: 'Al cioccolato, alle mandorle, glassati. Uno tira l’altro, quindi prendi direttamente il sacchetto.',
+    { id: 'biscotti', nome: 'Biscotti', riga: 'Uno tira l’altro, quindi prendi direttamente il sacchetto.',
       foto: 'img/foto/mezzelune.jpg', pos: 'center', alt: 'Biscotti di frolla intinti nel cioccolato fondente',
       voci: [{ n: 'Mezzelune al cioccolato' }, { n: 'Biscotti con le righe di cioccolato' }, { n: 'Biscotti alle mandorle', nota: 'in sacchetto' }, { n: 'Biscotti glassati' }] },
     { id: 'torte', nome: 'Torte', riga: 'Qualcuna è già al banco, pronta da portare via. Quella per la tua festa te la facciamo come la vuoi.',

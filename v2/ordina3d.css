@@ -1,0 +1,125 @@
+/* Ordina una torta: la torta 3D a sinistra si compone, le domande a destra una alla volta.
+   La scena e la logica sono le stesse della v1 (js/scena.js); qui c'è solo il vestito della v2. */
+.p3d{background:var(--notte)}
+.p3d::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(42% 56% at 29% 52%,rgba(255,255,255,.13),transparent 70%)}
+#torta{position:fixed;inset:0;width:100%;height:100svh;z-index:0;pointer-events:none;display:block}
+.no-webgl #torta{display:none}
+.p3d .top::before{opacity:1}
+.p3d .piede{z-index:5;border-top:1px solid #F6EFE222}
+
+.op3d{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,56%) minmax(0,1fr);min-height:100svh;color:var(--crema);--riga:rgba(246,239,226,.26)}
+.op3d .vetrina{position:relative}
+.op3d .didascalia{position:fixed;left:var(--pad);bottom:30px;width:calc(56% - 2 * var(--pad));display:flex;justify-content:space-between;align-items:flex-end;gap:24px;pointer-events:none}
+.op3d .didascalia p:first-child{font-family:var(--d);font-weight:var(--dw);font-size:clamp(22px,2vw,30px);line-height:1;letter-spacing:-.02em}
+.op3d .didascalia b{color:var(--giallo);font-weight:inherit}
+.op3d .didascalia p:last-child{font-size:15px;line-height:1.5;color:#D9C9B4;text-align:right;max-width:26em}
+
+#ord{display:flex;flex-direction:column;justify-content:center;padding:130px var(--pad) 60px clamp(12px,2vw,40px);min-height:100svh}
+#ord .avanz{position:static;height:auto;background:none;display:block;margin-bottom:clamp(28px,5svh,48px)}
+#ord .avanz ol{display:flex;gap:6px;max-width:260px;list-style:none;padding:0;margin:0}
+#ord .avanz li{flex:1;height:4px;border-radius:4px;background:var(--riga);transition:background .4s}
+#ord .avanz li.fatto{background:var(--giallo)}
+
+/* azzera i «passi» della pagina torte e i campi del vecchio modulo, che hanno gli stessi nomi */
+#ord .passo{border:0;min-width:0;min-height:0;padding:0;margin:0;border-radius:0;background:none;color:inherit;display:block}
+#ord .passo[hidden]{display:none}
+#ord .passo b{position:static;font:inherit;color:inherit;line-height:inherit}
+#ord .passo p{max-width:none}
+#ord .passo legend{display:block;float:none;width:auto;padding:0;font-family:var(--d);font-weight:var(--dw);font-size:clamp(42px,4.6vw,76px);line-height:.98;letter-spacing:-.035em;text-wrap:balance}
+#ord .passo legend em{font-style:normal;color:var(--giallo)}
+#ord .passo .aiuto{font-size:18px;color:#D9C9B4;margin-top:16px;max-width:30rem}
+#ord .campi{margin-top:clamp(26px,4svh,40px);display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+
+#ord .guida{display:flex;align-items:center;gap:26px;margin-top:clamp(34px,6svh,56px)}
+#ord .indietro{background:none;border:0;color:inherit;font:inherit;font-size:16px;cursor:pointer;text-decoration:underline;text-underline-offset:5px;padding:0;opacity:.8}
+#ord .indietro:hover{opacity:1}
+#ord .indietro[hidden]{display:none}
+#ord .passo-err{font-size:16px;color:#F3A48B;font-weight:600;margin-top:16px;min-height:1.4em}
+#ord.ultimo .guida{display:none}
+#ord .btn{cursor:pointer;font-family:inherit}
+
+/* le scelte */
+#ord .sc{position:relative;display:inline-flex;align-items:center;padding:16px 26px;border-radius:99px;border:1.5px solid var(--riga);cursor:pointer;font-weight:600;font-size:17px;line-height:1;transition:background .25s,color .25s,border-color .25s}
+#ord .sc input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+#ord .sc:hover{border-color:var(--crema)}
+#ord .sc:has(input:checked){background:var(--giallo);border-color:var(--giallo);color:var(--bruno)}
+#ord .sc:has(input:focus-visible){outline:2px solid var(--giallo);outline-offset:4px}
+
+/* quanti siete */
+#ord .conta{display:flex;align-items:center;gap:18px}
+#ord .conta button{width:60px;height:60px;border-radius:50%;border:1.5px solid var(--riga);background:none;color:inherit;font:300 30px/1 var(--t);cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+#ord .conta button:hover{background:var(--crema);color:var(--bruno);border-color:var(--crema)}
+#ord .conta output{font-family:var(--d);font-weight:var(--dw);font-size:clamp(76px,7vw,120px);line-height:.9;letter-spacing:-.04em;min-width:2.1ch;text-align:center;font-variant-numeric:tabular-nums}
+#ord .conta span{font-size:17px;color:#D9C9B4}
+
+/* i campi */
+#ord .campo{display:grid;gap:8px;flex:1 1 240px;min-width:0;width:auto;padding:0;border:0;border-radius:0;background:none;font-size:inherit}
+#ord .campo.largo{flex-basis:100%}
+#ord .campo>span:not(.vh){font-size:15px;color:#D9C9B4}
+#ord .campo input,#ord .campo textarea{width:100%;background:rgba(246,239,226,.07);border:1.5px solid var(--riga);border-radius:16px;color:inherit;font:400 20px/1.3 var(--t);padding:16px 18px;outline:0;resize:vertical;transition:border-color .3s}
+#ord .campo input:focus,#ord .campo textarea:focus{border-color:var(--giallo)}
+#ord .campo input::placeholder,#ord .campo textarea::placeholder{color:rgba(246,239,226,.36)}
+#ord .scritta input{font-family:var(--d);font-weight:var(--dw);font-size:clamp(26px,2.6vw,40px);letter-spacing:-.02em}
+#ord .campo.err input,#ord .giorni.err .gg{border-color:#F3A48B}
+#ord .conti{font-size:14px;color:#B9A58F;justify-self:end}
+#ord .altro{justify-self:start;background:none;border:0;color:inherit;font:inherit;font-size:16px;cursor:pointer;text-decoration:underline;text-underline-offset:5px;padding:0;opacity:.85}
+#ord .altro:hover{opacity:1}
+#ord .note[hidden]{display:none}
+
+/* i giorni */
+#ord .giorni{display:grid;grid-auto-flow:column;grid-auto-columns:76px;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 8px;scroll-snap-type:x proximity;-webkit-mask:linear-gradient(90deg,#000 85%,transparent);mask:linear-gradient(90deg,#000 85%,transparent)}
+#ord .giorni::-webkit-scrollbar{display:none}
+#ord .gg{scroll-snap-align:start;position:relative;display:grid;gap:4px;justify-items:center;padding:12px 0 13px;border:1.5px solid var(--riga);border-radius:18px;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+#ord .gg:hover{border-color:var(--crema)}
+#ord .gg input{position:absolute;opacity:0;pointer-events:none}
+#ord .gg small{font-size:13px;line-height:1;opacity:.75}
+#ord .gg b{font-family:var(--d);font-weight:var(--dw);font-size:30px;line-height:1}
+#ord .gg:has(input:checked){background:var(--giallo);color:var(--bruno);border-color:var(--giallo)}
+#ord .gg:has(input:focus-visible){outline:2px solid var(--giallo);outline-offset:3px}
+
+/* il riepilogo */
+#ord .biglietto{position:relative;width:100%;max-width:480px;margin-top:clamp(24px,4svh,36px);background:var(--latte);color:var(--bruno);border-radius:28px;padding:30px 30px 26px}
+#ord .big-tit{font-family:var(--d);font-weight:var(--dw);font-size:clamp(26px,2.2vw,32px);line-height:1;letter-spacing:-.02em;margin-bottom:14px}
+#ord .big-tit b{color:var(--bordeaux)}
+#ord .big-righe{display:grid;font-size:16px;line-height:1.35}
+#ord .big-righe div{display:grid;grid-template-columns:86px 1fr auto;gap:12px;align-items:baseline;padding:8px 0;border-bottom:1px solid rgba(42,26,18,.13)}
+#ord .big-righe dt{font-size:14px;color:var(--bruno2)}
+#ord .big-righe dd{overflow-wrap:anywhere}
+#ord .big-righe dd:first-letter{text-transform:uppercase}
+#ord .big-righe dd.vuoto{opacity:.35}
+#ord .big-righe button{background:none;border:0;color:var(--bruno2);font:inherit;font-size:14px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:0}
+#ord .big-righe button:hover{color:var(--bordeaux)}
+#ord.inviato .big-righe button{visibility:hidden}
+#ord .manda{margin-top:22px;width:100%;justify-content:center}
+#ord .manda:disabled{cursor:default;background:none;color:var(--bruno)}
+#ord .big-nota{font-size:14px;color:var(--bruno2);margin-top:14px}
+#ord .dopo{display:none;margin-top:26px;gap:24px;align-items:center;flex-wrap:wrap}
+#ord.inviato .dopo{display:flex}
+
+@media (max-width:1099px){
+  .op3d{grid-template-columns:minmax(0,46%) minmax(0,1fr)}
+  .op3d .didascalia{width:calc(46% - 2 * var(--pad))}
+  .op3d .didascalia p:last-child{display:none}
+  .p3d::before{background:radial-gradient(40% 50% at 24% 50%,rgba(255,255,255,.13),transparent 70%)}
+}
+/* telefono: la torta in alto in una vetrina fissa, le domande scorrono sotto */
+@media (max-width:767px){
+  .op3d{display:block}
+  .op3d .vetrina{position:fixed;top:0;left:0;right:0;height:42svh;z-index:2;background:var(--notte);border-bottom:1px solid var(--riga);pointer-events:none}
+  #torta{z-index:3}
+  .op3d .didascalia{position:absolute;left:var(--pad);right:var(--pad);bottom:14px;width:auto}
+  .op3d .didascalia p:first-child{font-size:18px}
+  .p3d::before{display:none}
+  #ord{justify-content:flex-start;padding:calc(42svh + 22px) var(--pad) 0;min-height:100svh}
+  #ord .avanz{margin-bottom:22px}
+  #ord .passo:not([hidden]){margin-bottom:28px}
+  #ord .passo legend{font-size:clamp(36px,10.5vw,46px)}
+  #ord .passo .aiuto{margin-top:12px;font-size:17px}
+  #ord .campi{margin-top:22px;gap:10px}
+  #ord .sc{padding:14px 20px;font-size:16px}
+  #ord .conta output{font-size:76px}
+  #ord .guida{position:sticky;bottom:0;z-index:2;margin:auto calc(-1 * var(--pad)) 0;padding:14px var(--pad) 18px;background:linear-gradient(transparent,var(--notte) 30%);justify-content:space-between;flex-direction:row-reverse}
+  #ord .biglietto{padding:26px 22px 22px;border-radius:24px}
+}
+.p3d .top::before{background:var(--crema)}
+#ord .conti{white-space:nowrap}

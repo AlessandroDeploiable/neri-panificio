@@ -518,3 +518,9 @@ form.uno{display:flex;flex-direction:column;min-height:min(640px,calc(100svh - 1
 }
 .hero .basso .tag,.hero .basso .tag:hover{background:none}
 @media (max-width:900px){.palco{position:relative;top:0;height:320px;min-height:0}.pt.pt-corta{padding:110px 0 28px}}
+
+.festa .q{gap:0}
+.fisa .et{left:0;right:0;bottom:0;max-width:none;border-radius:0;background:var(--notte);color:var(--latte);padding:16px 22px;justify-content:space-between}
+.fisa .et span{color:var(--giallo)}
+.pin span{font-family:var(--t)}
+@media (max-width:900px){.passo{min-height:0}.pin span{display:block;font-size:13px;padding:4px 8px;left:auto;right:calc(100% + 6px)}.pin.porta span{right:auto;left:50%;top:calc(100% + 6px);transform:translateX(-50%)}}

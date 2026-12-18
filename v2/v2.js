@@ -136,7 +136,7 @@ if ($('#anno')) {
   bn.innerHTML = ord.map((x, i) => `<article class="festa ${col[i % col.length]}">
     <div class="ft"><img src="${x.foto}" alt="${esc(x.dolci[0])}"${i > 1 ? ' loading="lazy"' : ''}></div>
     <div class="tx">
-      <span class="q">${i === 0 ? `<b>${ora ? 'Adesso' : 'La prossima'}</b>` : ''}${x.quando}</span>
+      <span class="q">${i === 0 ? `${ora ? 'Adesso' : 'La prossima'} · ` : ''}${x.quando}</span>
       <div>
         <h2>${x.n}</h2>
         ${i === 0 ? `<div class="fila-b"><a class="btn giallo" href="tel:+390516446666">Prenota al telefono <span class="fr">→</span></a><a class="btn chiaro" href="ordina.html">Ordina una torta</a></div>` : ''}

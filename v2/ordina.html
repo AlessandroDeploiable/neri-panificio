@@ -5,11 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Ordina una torta · Neri, via Saragozza 85/a</title>
-<meta name="description" content="Componi la tua torta: gusto, persone, scritta e giorno di ritiro. Poi chiami Neri allo 051 644 6666.">
+<meta name="description" content="Componi la tua torta da Neri, via Saragozza 85/a: persone, crema, decorazione, frutta e scritta.">
 <link rel="icon" href="img/logo-neri-bordeaux.svg" type="image/svg+xml">
-<link rel="stylesheet" href="v2.css?v=13">
+<link rel="stylesheet" href="v2.css?v=14">
+<link rel="stylesheet" href="ordina3d.css?v=14">
 </head>
-<body>
+<body class="p3d" data-pagina="ordina">
+<canvas id="torta" aria-hidden="true"></canvas>
 
 <div class="puntatore" id="puntatore" aria-hidden="true"></div>
 
@@ -43,39 +45,84 @@
   <div class="giu"><a href="tel:+390516446666">051 644 6666</a><span>Via Saragozza 85/a, Bologna</span></div>
 </div>
 
-<main>
-
-<section class="pt pt-corta">
-  <div class="wrap">
-    <div><h1>Ordina<br><span>la tua torta.</span></h1></div>
-    <div class="dx"><p class="lead">Rispondi a cinque domande, poi ci chiami con l’ordine già scritto.</p></div>
-  </div>
-</section>
-<section class="wrap" style="padding-bottom:130px">
-  <div class="comp">
-    <div class="palco" id="palco">
-      <div class="piatto"></div>
-      <div class="bandiera" id="bandiera"><i class="asta"></i><span class="tela" id="bandTesto">Buon compleanno</span></div>
-      <img id="palcoImg" src="img/torta-frutta.webp" alt="">
-      <p class="idea" id="palcoIdea" hidden>Raccontacela al telefono.</p>
-      <div class="scheda"><span id="schTorta">Crostata di frutta</span><span id="schPers">10–12 persone</span></div>
+<main class="op3d">
+  <div class="vetrina">
+    <div class="didascalia" aria-hidden="true">
+      <p>Torta per <b id="d-pers">10</b> persone</p>
+      <p id="d-cosa">Il cartone è pronto. Il resto lo scegli tu.</p>
     </div>
-    <form id="ordina" action="#" onsubmit="return false">
-      <fieldset class="passo-f"><legend>Che torta vuoi?</legend><div class="chips" id="chTorta"></div></fieldset>
-      <fieldset class="passo-f"><legend>Per quanti siete?</legend><div class="chips" id="chPers"></div></fieldset>
-      <div class="passo-f"><label for="scritta">Cosa ci scriviamo sopra?</label><input class="campo" id="scritta" maxlength="30" value="Buon compleanno" aria-describedby="resta"><small class="resta" id="resta"></small></div>
-      <div class="passo-f"><label for="giorno">Quando passi a prenderla?</label><input class="campo" type="date" id="giorno"></div>
-      <div class="passo-f"><label for="nome">Come ti chiami?</label><input class="campo" id="nome" autocomplete="given-name" placeholder="Come ti chiami"></div>
-      <div class="riep" aria-live="polite">
-        <span class="mono">Chiamaci e leggici questo</span>
-        <p id="testoOrdine"></p>
-        <div class="fila"><a class="btn giallo" href="tel:+390516446666">Chiama 051 644 6666 <span class="fr">→</span></a><button class="btn chiaro" type="button" id="copia">Copia il testo</button></div>
-        <small>Il prezzo te lo diciamo al telefono. Questa pagina non ci manda niente, quello che scrivi resta sul tuo telefono.</small>
-      </div>
-    </form>
   </div>
-</section>
 
+  <form id="ord" class="pannello" novalidate>
+    <h1 class="vh">Ordina la tua torta</h1>
+    <div class="avanz"><span class="vh"><b id="a-n">01</b> / <span id="a-tot">08</span></span><ol aria-hidden="true"></ol><span class="vh" id="a-dove" aria-live="polite"></span></div>
+
+    <fieldset class="passo" data-passo="persone">
+      <legend>Quanti <em>siete?</em></legend>
+      <p class="aiuto">Ci dici le persone, alla misura pensiamo noi. Sul cartone vedi già le fette.</p>
+      <div class="campi"><div class="conta"><button type="button" data-d="-1" aria-label="Una persona in meno">−</button><output id="o-pers" aria-live="polite">10</output><button type="button" data-d="1" aria-label="Una persona in più">+</button><span>persone</span><input type="hidden" name="persone" value="10"></div></div>
+    </fieldset>
+
+    <fieldset class="passo" data-passo="dentro" data-serve="una crema" hidden>
+      <legend>Cosa c’è <em>dentro?</em></legend>
+      <p class="aiuto">La crema in mezzo la scegli tu. Se hai un’idea diversa, scrivila alla fine.</p>
+      <div class="campi"><label class="sc"><input type="radio" name="dentro" value="Crema pasticcera"><span>Crema pasticcera</span></label><label class="sc"><input type="radio" name="dentro" value="Chantilly"><span>Chantilly</span></label><label class="sc"><input type="radio" name="dentro" value="Cioccolato"><span>Cioccolato</span></label></div>
+    </fieldset>
+
+    <fieldset class="passo" data-passo="veste" data-serve="come vestirla" hidden>
+      <legend>Come la <em>vestiamo?</em></legend>
+      <p class="aiuto">Per le forme a cuore o a numero ci sentiamo al telefono.</p>
+      <div class="campi"><label class="sc"><input type="radio" name="veste" value="Panna e ciuffi"><span>Panna e ciuffi</span></label><label class="sc"><input type="radio" name="veste" value="Pasta di zucchero"><span>Pasta di zucchero</span></label><label class="sc"><input type="radio" name="veste" value="A cuore o a numero"><span>A cuore o a numero</span></label></div>
+    </fieldset>
+
+    <fieldset class="passo" data-passo="frutta" data-serve="la frutta, o niente frutta" hidden>
+      <legend>Sopra, <em>la frutta.</em></legend>
+      <p class="aiuto">Quella buona del momento, sistemata a mano.</p>
+      <div class="campi"><label class="sc"><input type="radio" name="frutta" value="Frutta di stagione"><span>Frutta di stagione</span></label><label class="sc"><input type="radio" name="frutta" value="Frutti di bosco"><span>Frutti di bosco</span></label><label class="sc"><input type="radio" name="frutta" value="Niente frutta"><span>Niente frutta</span></label></div>
+    </fieldset>
+
+    <fieldset class="passo" data-passo="scritta" hidden>
+      <legend>Cosa ci <em>scriviamo?</em></legend>
+      <p class="aiuto">Un nome, gli anni, due parole. Si può anche lasciare senza.</p>
+      <div class="campi"><label class="campo largo scritta"><span class="vh">La scritta sulla torta</span><input name="scritta" maxlength="24" autocomplete="off" placeholder="Auguri Giulia"><small class="conti"><b id="o-conti">0</b>/24</small></label></div>
+    </fieldset>
+
+    <fieldset class="passo" data-passo="ritiro" data-serve="il giorno" hidden>
+      <legend>Quando <em>passi?</em></legend>
+      <p class="aiuto">Scegli il giorno e il momento. Nadia te lo conferma al telefono.</p>
+      <div class="campi"><div class="campo largo"><span class="vh" id="h-giorno">Il giorno</span><div class="giorni" role="radiogroup" aria-labelledby="h-giorno"></div></div><label class="sc"><input type="radio" name="quando" value="Di mattina"><span>Di mattina</span></label><label class="sc"><input type="radio" name="quando" value="Di pomeriggio"><span>Di pomeriggio</span></label></div>
+    </fieldset>
+
+    <fieldset class="passo" data-passo="chi" data-serve="nome e telefono" hidden>
+      <legend>A chi la <em>intestiamo?</em></legend>
+      <p class="aiuto">Ti richiamiamo per confermare. Niente pagamenti online.</p>
+      <div class="campi"><label class="campo campo-nome"><span>Il tuo nome</span><input name="nome" required minlength="2" autocomplete="name" placeholder="Nome e cognome"></label><label class="campo campo-tel"><span>Il telefono</span><input name="tel" type="tel" required autocomplete="tel" inputmode="tel" placeholder="Ti chiamiamo qui"></label><div class="campo largo"><button class="altro" type="button" aria-expanded="false">+ Allergie o richieste</button><label class="note" hidden><span class="vh">Allergie o richieste</span><textarea name="note" rows="3" placeholder="Intolleranze, un colore, un’idea per la decorazione…"></textarea></label></div></div>
+    </fieldset>
+
+    <fieldset class="passo" data-passo="fine" hidden>
+      <legend>Ecco la tua <em>torta.</em></legend>
+      <div class="biglietto" aria-live="polite">
+        <p class="big-tit">Torta per <b id="b-pers">10</b> persone</p>
+        <dl class="big-righe">
+          <div><dt>Dentro</dt><dd id="b-dentro">—</dd><button type="button" data-vai="dentro">Cambia</button></div>
+          <div><dt>Fuori</dt><dd id="b-veste">—</dd><button type="button" data-vai="veste">Cambia</button></div>
+          <div><dt>Sopra</dt><dd id="b-frutta">—</dd><button type="button" data-vai="frutta">Cambia</button></div>
+          <div><dt>Scritta</dt><dd id="b-scritta">—</dd><button type="button" data-vai="scritta">Cambia</button></div>
+          <div><dt>Ritiro</dt><dd id="b-ritiro">—</dd><button type="button" data-vai="ritiro">Cambia</button></div>
+          <div><dt>A nome di</dt><dd id="b-chi">—</dd><button type="button" data-vai="chi">Cambia</button></div>
+        </dl>
+        <button class="btn pieno manda" type="submit"><span>Manda l’ordine</span></button>
+        <p class="big-nota" id="b-nota">Nessun pagamento online. Nadia ti richiama per confermare.</p>
+      </div>
+      <div class="dopo"><a class="btn chiaro" href="index.html">Torna al sito</a><button type="button" class="indietro da-capo">Ordinane un’altra</button></div>
+    </fieldset>
+
+    <p class="passo-err" role="alert"></p>
+    <div class="guida">
+      <button type="button" class="indietro" hidden>Indietro</button>
+      <button type="button" class="btn giallo avanti"><span>Avanti</span> <span class="fr">→</span></button>
+    </div>
+  </form>
 </main>
 
 <footer class="piede">
@@ -83,7 +130,7 @@
     <div class="piede-top">
       <div>
         <h2>Passa a trovarci.</h2>
-        <p>Per ordinare una torta chiamaci o vieni al banco, ci mettiamo d’accordo a voce.</p>
+        <p>La torta la componi qui sul sito. Se preferisci, chiamaci o passa al banco.</p>
         <a class="btn giallo" href="ordina.html">Ordina una torta <span class="fr">→</span></a>
       </div>
       <div class="col"><span class="mono">Il forno</span><a href="banco.html">Il banco</a><a href="torte.html">Torte su ordinazione</a><a href="feste.html">Le feste</a></div>
@@ -104,8 +151,8 @@
 
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
-<script src="vendor/lenis.min.js"></script>
-<script src="dati.js?v=13"></script>
-<script src="v2.js?v=13"></script>
+<script src="dati.js?v=14"></script>
+<script src="v2.js?v=14"></script>
+<script src="js/scena.js?v=14"></script>
 </body>
 </html>
