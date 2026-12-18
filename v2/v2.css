@@ -517,4 +517,4 @@ form.uno{display:flex;flex-direction:column;min-height:min(640px,calc(100svh - 1
   .pt .lead,.testa .lead{font-size:18.5px}
 }
 .hero .basso .tag,.hero .basso .tag:hover{background:none}
-@media (max-width:900px){.palco{position:static;height:300px;min-height:0}.pt.pt-corta{padding:110px 0 28px}}
+@media (max-width:900px){.palco{position:relative;top:0;height:320px;min-height:0}.pt.pt-corta{padding:110px 0 28px}}
