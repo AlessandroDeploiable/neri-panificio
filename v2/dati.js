@@ -13,23 +13,23 @@ window.NERI = {
 
   /* il banco: categorie e voci. prezzo e nota sono facoltativi */
   banco: [
-    { id: 'pane', nome: 'Pane', riga: 'Il pane di ogni giorno, sugli scaffali dietro il banco.',
+    { id: 'pane', nome: 'Pane', riga: 'Ogni mattina è lì, sugli scaffali dietro il banco. Entri e lo senti dal profumo.',
       foto: 'img/negozio.jpg', pos: 'center 62%', alt: 'Gli scaffali del pane dentro il negozio',
       voci: [{ n: 'Pane' }, { n: 'Grissini' }] },
-    { id: 'colazione', nome: 'Colazione', riga: 'Paste, caffè e cappuccino, da prendere al banco o seduti ai tavolini sotto il portico.',
+    { id: 'colazione', nome: 'Colazione', riga: 'Un cannoncino alla crema, un cappuccino e un tavolino sotto il portico. La giornata può cominciare così.',
       foto: 'img/foto/cannoncini.jpg', pos: 'center 40%', alt: 'Cannoncini di sfoglia ripieni di crema',
       voci: [{ n: 'Cannoncini alla crema' }, { n: 'Bomboloni alla crema' }, { n: 'Caffè e cappuccino' }] },
-    { id: 'pasticcini', nome: 'Pasticcini', riga: 'Li prendi uno alla volta, oppure ti facciamo il vassoio.',
+    { id: 'pasticcini', nome: 'Pasticcini', riga: 'Ne prendi uno per assaggiare, poi torni per il vassoio.',
       foto: 'img/foto/mignon.jpg', pos: 'center 30%', alt: 'Mignon alla fragola, al pistacchio e al cioccolato',
       voci: [{ n: 'Mignon assortiti' }, { n: 'Coppette al pistacchio' }, { n: 'Tortine alla frutta candita' }] },
-    { id: 'biscotti', nome: 'Biscotti', riga: 'Al cioccolato, alle mandorle, glassati. Li trovi anche nei sacchetti, pronti da regalare.',
+    { id: 'biscotti', nome: 'Biscotti', riga: 'Al cioccolato, alle mandorle, glassati. Uno tira l’altro, quindi prendi direttamente il sacchetto.',
       foto: 'img/foto/mezzelune.jpg', pos: 'center', alt: 'Biscotti di frolla intinti nel cioccolato fondente',
       voci: [{ n: 'Mezzelune al cioccolato' }, { n: 'Biscotti con le righe di cioccolato' }, { n: 'Biscotti alle mandorle', nota: 'in sacchetto' }, { n: 'Biscotti glassati' }] },
-    { id: 'torte', nome: 'Torte', riga: 'Alcune le trovi già al banco. Se ti serve per un compleanno o una festa, ordinala.',
+    { id: 'torte', nome: 'Torte', riga: 'Qualcuna è già al banco, pronta da portare via. Quella per la tua festa te la facciamo come la vuoi.',
       foto: 'img/foto/crostata.jpg', pos: 'center', alt: 'Crostata di frutta fresca con fragole, arance, kiwi e mirtilli',
       voci: [{ n: 'Crostata di frutta' }, { n: 'Torta al cioccolato' }, { n: 'Cioccolato e amarene' }, { n: 'Tenerina' }, { n: 'Red velvet ai frutti di bosco' }, { n: 'Torta con i fiori' }],
       link: { testo: 'Ordina una torta', href: 'ordina.html' } },
-    { id: 'salato', nome: 'Salato', riga: 'C’è anche il salato, se non hai voglia di dolce.',
+    { id: 'salato', nome: 'Salato', riga: 'Per quando il dolce non ti va. Guarda cosa c’è oggi al banco e scegli.',
       voci: [{ n: 'Rustici' }, { n: 'Pizzette' }, { n: 'Mozzarella in carrozza' }] }
   ],
 

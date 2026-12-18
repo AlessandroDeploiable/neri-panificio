@@ -84,30 +84,43 @@ if ($('#recs')) {
 
 /* ================= IL BANCO ================= */
 if ($('#categorie')) {
-  $('#categorie').innerHTML = D.banco.map((c, i) => `<section class="cat${c.foto ? '' : ' solo'}" id="${c.id}">
-    ${c.foto ? `<div class="cat-ft"><img src="${c.foto}" alt="${esc(c.alt)}" style="object-position:${c.pos || 'center'}" loading="lazy"></div>` : ''}
-    <div class="cat-tx">
+  const col = ['latte', 'giallo', 'bordeaux', 'notte', 'giallo', 'latte'];
+  $('#categorie').innerHTML = D.banco.map((c, i) => `<section class="sch ${col[i % col.length]}${c.foto ? '' : ' solo'}" id="${c.id}" style="--i:${i}"><div class="sch-in">
+    <div class="sch-tx">
       <div>
-        <span class="num">${String(i + 1).padStart(2, '0')} / ${String(D.banco.length).padStart(2, '0')}</span>
+        <span class="num">${i + 1} di ${D.banco.length}</span>
         <h2>${c.nome}</h2>
-        <p>${esc(c.riga)}</p>
       </div>
-      <ul class="voci">${c.voci.map(v => `<li>${esc(v.n)}${v.prezzo || v.nota ? `<small>${esc(v.prezzo || v.nota)}</small>` : ''}</li>`).join('')}</ul>
-      ${c.link ? `<a class="btn pieno" href="${c.link.href}">${c.link.testo} <span class="fr">→</span></a>` : ''}
+      <div class="sch-giu">
+        <p>${esc(c.riga)}</p>
+        ${c.link ? `<a class="btn pieno" href="${c.link.href}">${c.link.testo} <span class="fr">→</span></a>` : ''}
+      </div>
     </div>
-  </section>`).join('');
+    ${c.foto ? `<div class="sch-ft"><img src="${c.foto}" alt="${esc(c.alt)}" style="object-position:${c.pos || 'center'}"></div>` : ''}
+  </div></section>`).join('');
+  if (window.gsap && matchMedia('(min-width:901px) and (min-height:740px) and (prefers-reduced-motion:no-preference)').matches) {
+    const s = $$('.sch');
+    s.slice(0, -1).forEach((el, i) => gsap.to(el.firstElementChild, { scale: .93, ease: 'none', scrollTrigger: { trigger: s[i + 1], start: 'top bottom', end: 'top 110px', scrub: true } }));
+  }
 }
 
 /* ================= TORTE ================= */
 if ($('#gusti')) {
-  $('#gusti').innerHTML = D.torte.map(t => `<a class="gusto" href="ordina.html?torta=${t.id}"><div class="ft"><img src="${t.foto}" alt="" loading="lazy"></div><b>${esc(t.nome)}</b></a>`).join('');
+  $('#gusti').innerHTML = D.torte.map(t => `<a href="ordina.html?torta=${t.id}"><img src="${t.foto}" alt="" loading="lazy"><span class="et"><b>${esc(t.nome)}</b><span>Ordina questa →</span></span></a>`).join('');
 }
 if ($('#galleria')) {
-  $('#galleria').innerHTML = D.lavori.map((l, i) => `<button type="button" data-i="${i}"><img src="${l.f}" alt="${esc(l.t)}" loading="lazy"><span>${esc(l.t)}</span></button>`).join('');
+  const fila = $('#galleria');
+  fila.innerHTML = D.lavori.map((l, i) => `<button type="button" data-i="${i}"><img src="${l.f}" alt="${esc(l.t)}" loading="lazy" draggable="false"><span>${esc(l.t)}</span></button>`).join('');
   const lente = $('#lente');
-  $('#galleria').addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b) return;
-    const l = D.lavori[+b.dataset.i];
+  // si trascina con il mouse; col dito scorre da sola
+  let giu = false, x0 = 0, s0 = 0, mosso = false;
+  fila.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; giu = true; mosso = false; x0 = e.clientX; s0 = fila.scrollLeft; });
+  addEventListener('pointermove', e => { if (!giu) return; const dx = e.clientX - x0; if (Math.abs(dx) > 6) { mosso = true; fila.classList.add('presa'); } fila.scrollLeft = s0 - dx; });
+  addEventListener('pointerup', () => { giu = false; fila.classList.remove('presa'); });
+  fila.addEventListener('click', e => {
+    if (mosso) { mosso = false; return; }
+    const bt = e.target.closest('button'); if (!bt) return;
+    const l = D.lavori[+bt.dataset.i];
     $('img', lente).src = l.f; $('img', lente).alt = l.t; $('span', lente).textContent = l.t;
     lente.showModal();
   });
@@ -118,17 +131,25 @@ if ($('#galleria')) {
 /* ================= FESTE ================= */
 if ($('#anno')) {
   const { f, ora } = festaVicina();
-  $('#adTag').textContent = ora ? 'Adesso' : 'La prossima';
-  $('#adNome').textContent = f.n;
-  $('#adQuando').textContent = f.quando;
-  $('#adImg').src = f.foto; $('#adImg').alt = f.dolci[0];
-  $('#adDolci').innerHTML = f.dolci.map(d => `<li>${esc(d)}</li>`).join('');
-  $('#anno').innerHTML = D.feste.map(x => `<article class="mese${x.m.includes(mese) ? ' ora' : ''}">
-    <div><span class="q">${x.quando}</span><div class="barra-mesi" aria-hidden="true">${MESI.map((_, i) => `<i class="${x.m.includes(i) ? 'on' : ''}"></i>`).join('')}</div></div>
-    <h3>${x.n}</h3>
-    <p>${x.dolci.map(esc).join(' · ')}</p>
-    <img src="${x.foto}" alt="" loading="lazy">
+  const k = D.feste.indexOf(f), ord = [...D.feste.slice(k), ...D.feste.slice(0, k)];
+  const col = ['bordeaux', 'giallo', 'notte', 'latte', 'giallo'];
+  const bn = $('#anno');
+  bn.innerHTML = ord.map((x, i) => `<article class="festa ${col[i % col.length]}">
+    <div class="ft"><img src="${x.foto}" alt="${esc(x.dolci[0])}"${i > 1 ? ' loading="lazy"' : ''}></div>
+    <div class="tx">
+      <span class="q">${i === 0 ? `<b>${ora ? 'Adesso' : 'La prossima'}</b>` : ''}${x.quando}</span>
+      <div>
+        <h2>${x.n}</h2>
+        <p>${x.dolci.map((s, j) => esc(j ? s[0].toLowerCase() + s.slice(1) : s)).join(' e ')}.</p>
+        ${i === 0 ? `<div class="fila-b"><a class="btn giallo" href="tel:+390516446666">Prenota al telefono <span class="fr">→</span></a><a class="btn chiaro" href="ordina.html">Ordina una torta</a></div>` : ''}
+      </div>
+    </div>
   </article>`).join('');
+  if (window.gsap && matchMedia('(min-width:901px) and (prefers-reduced-motion:no-preference)').matches) {
+    bn.classList.add('orizz');
+    const quanto = () => Math.max(0, bn.scrollWidth - innerWidth);
+    gsap.to(bn, { x: () => -quanto(), ease: 'none', scrollTrigger: { trigger: '#festeOr', start: 'top top', end: () => '+=' + quanto(), pin: true, scrub: .5, invalidateOnRefresh: true } });
+  }
 }
 
 /* ================= DOVE + DOMANDE ================= */
