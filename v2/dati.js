@@ -16,20 +16,20 @@ window.NERI = {
     { id: 'pane', nome: 'Pane', riga: 'Il pane di ogni giorno, sugli scaffali dietro il banco.',
       foto: 'img/negozio.jpg', pos: 'center 62%', alt: 'Gli scaffali del pane dentro il negozio',
       voci: [{ n: 'Pane' }, { n: 'Grissini' }] },
-    { id: 'colazione', nome: 'Colazione', riga: 'Paste, caffè e cappuccino. Al banco o ai tavolini sotto il portico.',
+    { id: 'colazione', nome: 'Colazione', riga: 'Paste, caffè e cappuccino, da prendere al banco o seduti ai tavolini sotto il portico.',
       foto: 'img/foto/cannoncini.jpg', pos: 'center 40%', alt: 'Cannoncini di sfoglia ripieni di crema',
       voci: [{ n: 'Cannoncini alla crema' }, { n: 'Bomboloni alla crema' }, { n: 'Caffè e cappuccino' }] },
-    { id: 'pasticcini', nome: 'Pasticcini', riga: 'Mignon da prendere uno per uno, o da far mettere nel vassoio.',
+    { id: 'pasticcini', nome: 'Pasticcini', riga: 'Li prendi uno alla volta, oppure ti facciamo il vassoio.',
       foto: 'img/foto/mignon.jpg', pos: 'center 30%', alt: 'Mignon alla fragola, al pistacchio e al cioccolato',
       voci: [{ n: 'Mignon assortiti' }, { n: 'Coppette al pistacchio' }, { n: 'Tortine alla frutta candita' }] },
-    { id: 'biscotti', nome: 'Biscotti', riga: 'Al cioccolato, alle mandorle, glassati. Anche in sacchetto, da regalare.',
+    { id: 'biscotti', nome: 'Biscotti', riga: 'Al cioccolato, alle mandorle, glassati. Li trovi anche nei sacchetti, pronti da regalare.',
       foto: 'img/foto/mezzelune.jpg', pos: 'center', alt: 'Biscotti di frolla intinti nel cioccolato fondente',
       voci: [{ n: 'Mezzelune al cioccolato' }, { n: 'Biscotti con le righe di cioccolato' }, { n: 'Biscotti alle mandorle', nota: 'in sacchetto' }, { n: 'Biscotti glassati' }] },
-    { id: 'torte', nome: 'Torte', riga: 'Le trovi al banco. Per un compleanno o una festa, la ordini.',
+    { id: 'torte', nome: 'Torte', riga: 'Alcune le trovi già al banco. Se ti serve per un compleanno o una festa, ordinala.',
       foto: 'img/foto/crostata.jpg', pos: 'center', alt: 'Crostata di frutta fresca con fragole, arance, kiwi e mirtilli',
       voci: [{ n: 'Crostata di frutta' }, { n: 'Torta al cioccolato' }, { n: 'Cioccolato e amarene' }, { n: 'Tenerina' }, { n: 'Red velvet ai frutti di bosco' }, { n: 'Torta con i fiori' }],
       link: { testo: 'Ordina una torta', href: 'ordina.html' } },
-    { id: 'salato', nome: 'Salato', riga: 'Per chi passa all’ora dell’aperitivo.',
+    { id: 'salato', nome: 'Salato', riga: 'C’è anche il salato, se non hai voglia di dolce.',
       voci: [{ n: 'Rustici' }, { n: 'Pizzette' }, { n: 'Mozzarella in carrozza' }] }
   ],
 
@@ -75,11 +75,11 @@ window.NERI = {
 
   /* domande frequenti: [gruppo, domanda, risposta] */
   faq: [
-    ['Torte', 'Potete scrivere un nome o una dedica sulla torta?', 'Sì. Dicci la scritta quando ordini.'],
-    ['Torte', 'Fate torte a tema o con i numeri?', 'Sì: numeri, palloni, fiori, Halloween. Portaci un’idea o una foto e vediamo insieme cosa si può fare.'],
-    ['Torte', 'Come ordino una torta?', 'Chiamaci allo 051 644 6666 o passa al banco. Se vuoi, prima componila sul sito: ti prepariamo il testo da leggerci.'],
+    ['Torte', 'Potete scrivere un nome o una dedica sulla torta?', 'Certo, basta dircelo quando ordini.'],
+    ['Torte', 'Fate torte a tema o con i numeri?', 'Sì, ne abbiamo fatte con i numeri, a forma di pallone, con i fiori, per Halloween. Portaci un’idea o una foto e ti diciamo cosa si può fare.'],
+    ['Torte', 'Come ordino una torta?', 'Chiamaci allo 051 644 6666 o passa al banco. Se vuoi puoi prepararti l’ordine qui sul sito, così al telefono hai già tutto scritto.'],
     ['Negozio', 'Si può fare colazione da voi?', 'Sì, al banco o ai tavolini fuori, sotto il portico. Dentro c’è anche una saletta.'],
-    ['Negozio', 'Avete anche il salato?', 'Sì: rustici, pizzette, mozzarella in carrozza.'],
-    ['Negozio', 'Come so cosa c’è dentro un dolce?', 'Chiedilo al banco: ti diciamo gli ingredienti e gli allergeni di ogni dolce.']
+    ['Negozio', 'Avete anche il salato?', 'Sì, abbiamo rustici, pizzette e mozzarella in carrozza.'],
+    ['Negozio', 'Come so cosa c’è dentro un dolce?', 'Chiedi al banco, ti diciamo ingredienti e allergeni di ogni dolce.']
   ]
 };
