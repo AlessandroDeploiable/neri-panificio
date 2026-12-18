@@ -7,9 +7,9 @@
 <title>Ordina una torta · Panificio Pasticceria Neri</title>
 <meta name="description" content="Componi la tua torta da Neri, via Saragozza 85/a: persone, crema, decorazione, frutta e scritta. Ti richiamiamo per confermare.">
 <style>
-@font-face{font-family:Archivo;src:url(fonts/archivo-latin-standard-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url(fonts/inter-tight-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{--bg:#1E120D;--fg:#F4E6CF;--insegna:#EFCB57;--rosso:#A3242B;--oro:#C9A25A;--notte:#1E120D;--carta:#F4E6CF;
-  --d:Archivo,system-ui,sans-serif;--t:Archivo,system-ui,sans-serif;--m:Archivo,system-ui,sans-serif;--acc:var(--insegna);
+  --d:"Inter Tight",system-ui,sans-serif;--t:"Inter Tight",system-ui,sans-serif;--m:"Inter Tight",system-ui,sans-serif;--acc:var(--insegna);
   --riga:color-mix(in srgb,var(--fg) 22%,transparent);
   --pad:clamp(20px,4vw,56px);
   --grana:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .1 0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
@@ -35,13 +35,13 @@ main,footer{position:relative}
 /* barra */
 .barra{position:fixed;top:0;left:0;right:0;z-index:10;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:20px;padding:16px var(--pad);color:var(--fg)}
 .barra .logo svg{width:92px;height:auto;display:block;color:var(--fg)}
-.barra nav{display:flex;gap:30px;justify-content:flex-end;align-items:center;font:500 13px/1 var(--m);text-transform:uppercase}
+.barra nav{display:flex;gap:30px;justify-content:flex-end;align-items:center;font:500 13px/1 var(--m)}
 .barra nav a:not(.cartiglio){position:relative}
 .barra nav a:not(.cartiglio)::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .5s cubic-bezier(.2,.7,.1,1)}
 .barra nav a:not(.cartiglio):hover::after{transform:scaleX(1);transform-origin:left}
 
 /* pulsante a cartiglio: i lati rientrano come il bollino */
-.cartiglio{position:relative;display:inline-grid;place-items:center;padding:14px 34px;font:600 13px/1 var(--t);font-stretch:112%;text-transform:uppercase;color:var(--fg);isolation:isolate;white-space:nowrap}
+.cartiglio{position:relative;display:inline-grid;place-items:center;padding:14px 34px;font:600 13px/1 var(--t);color:var(--fg);isolation:isolate;white-space:nowrap}
 .cartiglio svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible}
 .cartiglio path{fill:transparent;stroke:currentColor;stroke-width:1;vector-effect:non-scaling-stroke;transition:fill .35s}
 .cartiglio:hover{color:var(--bg)}
@@ -52,21 +52,21 @@ main,footer{position:relative}
 .cartiglio.pieno:hover path{fill:transparent}
 
 /* menu a tutto schermo (telefono) */
-.apri{display:none;background:none;border:1px solid var(--riga);color:inherit;font:500 13px/1 var(--m);text-transform:uppercase;padding:12px 18px;cursor:pointer}
+.apri{display:none;background:none;border:1px solid var(--riga);color:inherit;font:500 13px/1 var(--m);padding:12px 18px;cursor:pointer}
 .menu{position:fixed;inset:0;z-index:9;background:var(--notte);display:flex;flex-direction:column;justify-content:flex-end;gap:28px;padding:110px var(--pad) 40px}
 .menu[hidden]{display:none}
 .menu nav{display:flex;flex-direction:column;gap:6px}
-.menu nav a{font-family:var(--d);font-weight:800;font-stretch:125%;text-transform:uppercase;font-size:clamp(34px,9vw,60px);line-height:1.02;letter-spacing:-.02em}
+.menu nav a{font-family:var(--d);font-weight:700;font-size:clamp(34px,9vw,60px);line-height:1.02;letter-spacing:-.03em}
 .menu-tel{font-size:32px;color:var(--insegna)}
 .menu p{font-size:14px;opacity:.75}
 body.menu-on{overflow:hidden}
 
 /* titoli */
-.d{font-family:var(--d);font-weight:800;font-stretch:125%;text-transform:uppercase;letter-spacing:-.02em;line-height:.9;text-wrap:balance}
-.d em,.parole em{font-style:normal;font-weight:200;font-stretch:62%;letter-spacing:-.01em;color:var(--acc)}
+.d{font-family:var(--d);font-weight:700;letter-spacing:-.03em;line-height:.9;text-wrap:balance}
+.d em,.parole em{font-style:normal;font-weight:inherit;color:var(--acc)}
 .rivela{opacity:0;transform:translateY(36px);transition:opacity 1.1s cubic-bezier(.2,.7,.1,1),transform 1.1s cubic-bezier(.2,.7,.1,1)}
 .rivela.visto{opacity:1;transform:none}
-.sopratitolo{font:500 13px/1.4 var(--m);text-transform:uppercase;opacity:.72;margin-bottom:28px}
+.sopratitolo{font:500 13px/1.4 var(--m);opacity:.72;margin-bottom:28px}
 .testo{font-size:clamp(18px,1.3vw,20px);line-height:1.6;max-width:30rem;text-wrap:pretty}
 .manca{opacity:.7;font-style:italic}
 
@@ -81,33 +81,33 @@ body::before{background:radial-gradient(42% 56% at 29% 52%,color-mix(in srgb,#ff
 .op{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,56%) minmax(0,1fr);min-height:100svh}
 .vetrina{position:relative}
 .didascalia{position:fixed;left:var(--pad);bottom:30px;width:calc(56% - 2 * var(--pad));display:flex;justify-content:space-between;align-items:flex-end;gap:24px;pointer-events:none}
-.didascalia p:first-child{font-family:var(--d);font-weight:800;font-stretch:125%;text-transform:uppercase;font-size:clamp(22px,2vw,30px);line-height:.95;letter-spacing:-.02em}
-.didascalia p:first-child b{color:var(--insegna);font-weight:800}
-.didascalia p:last-child{font:500 12px/1.6 var(--m);text-transform:uppercase;opacity:.72;text-align:right;max-width:24em}
+.didascalia p:first-child{font-family:var(--d);font-weight:700;font-size:clamp(22px,2vw,30px);line-height:.95;letter-spacing:-.03em}
+.didascalia p:first-child b{color:var(--insegna);font-weight:700}
+.didascalia p:last-child{font:500 12px/1.6 var(--m);opacity:.72;text-align:right;max-width:24em}
 
 .pannello{display:flex;flex-direction:column;justify-content:center;padding:120px var(--pad) 60px clamp(12px,2vw,40px);min-height:100svh}
-.avanz{display:flex;align-items:center;gap:14px;font:500 13px/1 var(--m);text-transform:uppercase;margin-bottom:clamp(28px,5svh,52px)}
+.avanz{display:flex;align-items:center;gap:14px;font:500 13px/1 var(--m);margin-bottom:clamp(28px,5svh,52px)}
 .avanz span{opacity:.72;white-space:nowrap}
 .avanz ol{display:flex;gap:5px;flex:1;max-width:260px}
 .avanz li{flex:1;height:3px;background:var(--riga);transition:background .4s}
 .avanz li.fatto{background:var(--insegna)}
 .passo{border:0;min-width:0}
 .passo[hidden]{display:none}
-.passo legend,.passo .tit{display:block;font-family:var(--d);font-weight:800;font-stretch:125%;text-transform:uppercase;font-size:clamp(40px,4.6vw,80px);line-height:.9;letter-spacing:-.025em;text-wrap:balance;padding:0}
-.passo legend em,.passo .tit em{font-style:normal;font-weight:200;font-stretch:62%;letter-spacing:-.01em;color:var(--insegna)}
+.passo legend,.passo .tit{display:block;font-family:var(--d);font-weight:700;font-size:clamp(40px,4.6vw,80px);line-height:.9;letter-spacing:-.03em;text-wrap:balance;padding:0}
+.passo legend em,.passo .tit em{font-style:normal;font-weight:inherit;color:var(--insegna)}
 .passo .aiuto{font-size:clamp(16px,1.2vw,18px);opacity:.75;margin-top:18px;max-width:28rem}
 .campi{margin-top:clamp(26px,4svh,40px);display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
 button.cartiglio{background:none;border:0;cursor:pointer;-webkit-appearance:none;appearance:none}
 .guida{display:flex;align-items:center;gap:28px;margin-top:clamp(34px,6svh,60px)}
 .guida .cartiglio{padding:16px 46px;font-size:14px}
-.indietro{background:none;border:0;color:inherit;font:500 13px/1.4 var(--m);text-transform:uppercase;cursor:pointer;border-bottom:1px solid currentColor;padding:0 0 3px;opacity:.75}
+.indietro{background:none;border:0;color:inherit;font:500 13px/1.4 var(--m);cursor:pointer;border-bottom:1px solid currentColor;padding:0 0 3px;opacity:.75}
 .indietro:hover{opacity:1}
 .indietro[hidden]{display:none}
 .passo-err{font-size:15px;color:#F08A6C;font-weight:600;margin-top:16px;min-height:1.4em}
 .ultimo .guida{display:none}
 
 /* scelte a cartiglio: il bordo rientra come il bollino, piene quando sono scelte */
-.sc{position:relative;display:inline-grid;place-items:center;padding:17px 30px;cursor:pointer;font:600 15px/1 var(--t);font-stretch:108%;isolation:isolate;transition:color .3s}
+.sc{position:relative;display:inline-grid;place-items:center;padding:17px 30px;cursor:pointer;font:600 15px/1 var(--t);isolation:isolate;transition:color .3s}
 .sc input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
 .sc svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible}
 .sc path{fill:transparent;stroke:currentColor;stroke-opacity:.4;stroke-width:1;vector-effect:non-scaling-stroke;transition:fill .3s,stroke-opacity .3s,stroke .3s}
@@ -119,19 +119,19 @@ button.cartiglio{background:none;border:0;cursor:pointer;-webkit-appearance:none
 .conta{display:flex;align-items:center;gap:18px}
 .conta button{width:58px;height:58px;border:1px solid var(--riga);background:none;color:inherit;font:300 28px/1 var(--t);cursor:pointer;transition:background .25s,color .25s,border-color .25s}
 .conta button:hover{background:var(--fg);color:var(--bg);border-color:var(--fg)}
-.conta output{font-family:var(--d);font-weight:800;font-stretch:125%;font-size:clamp(72px,7vw,120px);line-height:.9;min-width:2.1ch;text-align:center;font-variant-numeric:tabular-nums}
-.conta span{font:500 13px/1.4 var(--m);text-transform:uppercase;opacity:.72}
+.conta output{font-family:var(--d);font-weight:700;font-size:clamp(72px,7vw,120px);line-height:.9;min-width:2.1ch;text-align:center;font-variant-numeric:tabular-nums}
+.conta span{font:500 13px/1.4 var(--m);opacity:.72}
 /* campi */
 .campo{display:grid;gap:8px;flex:1 1 240px;min-width:0}
 .campo.largo{flex-basis:100%}
-.campo>span{font:500 12px/1.4 var(--m);text-transform:uppercase;opacity:.72}
+.campo>span{font:500 12px/1.4 var(--m);opacity:.72}
 .campo input,.campo textarea{width:100%;background:transparent;border:0;border-bottom:1px solid var(--riga);border-radius:0;color:inherit;font:400 22px/1.3 var(--t);padding:10px 0;outline:0;resize:vertical;transition:border-color .3s}
 .campo input:focus,.campo textarea:focus{border-color:var(--insegna)}
 .campo input::placeholder,.campo textarea::placeholder{color:color-mix(in srgb,var(--fg) 32%,transparent)}
-.scritta input{font-family:var(--d);font-weight:800;font-stretch:125%;text-transform:uppercase;font-size:clamp(28px,2.8vw,44px);letter-spacing:-.01em}
+.scritta input{font-family:var(--d);font-weight:700;font-size:clamp(28px,2.8vw,44px);letter-spacing:-.03em}
 .campo.err input,.giorni.err .gg{border-color:#F08A6C}
-.conti{font:500 12px/1 var(--m);text-transform:uppercase;opacity:.6;justify-self:end}
-.altro{justify-self:start;background:none;border:0;color:inherit;font:500 13px/1.4 var(--m);text-transform:uppercase;cursor:pointer;border-bottom:1px solid currentColor;padding:0 0 3px;opacity:.8}
+.conti{font:500 12px/1 var(--m);opacity:.6;justify-self:end}
+.altro{justify-self:start;background:none;border:0;color:inherit;font:500 13px/1.4 var(--m);cursor:pointer;border-bottom:1px solid currentColor;padding:0 0 3px;opacity:.8}
 .altro:hover{opacity:1}
 .note[hidden]{display:none}
 /* i giorni */
@@ -140,8 +140,8 @@ button.cartiglio{background:none;border:0;cursor:pointer;-webkit-appearance:none
 .gg{scroll-snap-align:start;position:relative;display:grid;gap:5px;justify-items:center;padding:12px 0 13px;border:1px solid var(--riga);cursor:pointer;transition:background .25s,color .25s,border-color .25s}
 .gg:hover{border-color:var(--fg)}
 .gg input{position:absolute;opacity:0;pointer-events:none}
-.gg small{font:500 12px/1 var(--m);text-transform:uppercase;opacity:.72}
-.gg b{font-family:var(--d);font-weight:800;font-stretch:125%;font-size:30px;line-height:1}
+.gg small{font:500 12px/1 var(--m);opacity:.72}
+.gg b{font-family:var(--d);font-weight:700;font-size:30px;line-height:1}
 .gg:has(input:checked){background:var(--insegna);color:var(--notte);border-color:var(--insegna)}
 .gg:has(input:focus-visible){outline:2px solid var(--insegna);outline-offset:3px}
 
@@ -150,25 +150,25 @@ button.cartiglio{background:none;border:0;cursor:pointer;-webkit-appearance:none
   padding:30px 30px 26px;
   -webkit-mask:radial-gradient(circle 7px at 50% 0,#0000 97%,#000) 50% 0/19px 51% repeat-x,radial-gradient(circle 7px at 50% 100%,#0000 97%,#000) 50% 100%/19px 51% repeat-x;
           mask:radial-gradient(circle 7px at 50% 0,#0000 97%,#000) 50% 0/19px 51% repeat-x,radial-gradient(circle 7px at 50% 100%,#0000 97%,#000) 50% 100%/19px 51% repeat-x}
-.big-testa{display:flex;justify-content:space-between;gap:12px;font:500 12px/1.4 var(--m);text-transform:uppercase;opacity:.75;padding-bottom:12px;border-bottom:1px dashed color-mix(in srgb,currentColor 40%,transparent)}
-.big-tit{font-family:var(--d);font-weight:800;font-stretch:125%;text-transform:uppercase;font-size:clamp(24px,2vw,30px);line-height:.95;letter-spacing:-.02em;margin:18px 0 12px}
-.big-tit b{color:var(--rosso);font-weight:800}
+.big-testa{display:flex;justify-content:space-between;gap:12px;font:500 12px/1.4 var(--m);opacity:.75;padding-bottom:12px;border-bottom:1px dashed color-mix(in srgb,currentColor 40%,transparent)}
+.big-tit{font-family:var(--d);font-weight:700;font-size:clamp(24px,2vw,30px);line-height:.95;letter-spacing:-.03em;margin:18px 0 12px}
+.big-tit b{color:var(--rosso);font-weight:700}
 .big-righe{display:grid;font-size:15px;line-height:1.35}
 .big-righe div{display:grid;grid-template-columns:86px 1fr auto;gap:12px;align-items:baseline;padding:7px 0;border-bottom:1px solid color-mix(in srgb,currentColor 14%,transparent)}
-.big-righe dt{font:500 12px/1.9 var(--m);text-transform:uppercase;opacity:.65}
+.big-righe dt{font:500 12px/1.9 var(--m);opacity:.65}
 .big-righe dd{overflow-wrap:anywhere}
 .big-righe dd:first-letter{text-transform:uppercase}
 .big-righe dd.vuoto{opacity:.35}
-.big-righe button{background:none;border:0;color:inherit;font:500 12px/1 var(--m);text-transform:uppercase;opacity:.72;cursor:pointer;border-bottom:1px solid currentColor;padding:0 0 2px}
+.big-righe button{background:none;border:0;color:inherit;font:500 12px/1 var(--m);opacity:.72;cursor:pointer;border-bottom:1px solid currentColor;padding:0 0 2px}
 .big-righe button:hover{opacity:1}
 .inviato .big-righe button{visibility:hidden}
 .biglietto .cartiglio{margin-top:22px;width:100%;padding:18px 20px;font-size:14px}
 .biglietto .cartiglio:disabled{cursor:default}
-.big-nota{font:500 12px/1.5 var(--m);text-transform:uppercase;opacity:.6;margin-top:14px}
+.big-nota{font:500 12px/1.5 var(--m);opacity:.6;margin-top:14px}
 .timbro{position:absolute;right:18px;top:84px;mix-blend-mode:multiply;display:grid;place-items:center;padding:12px 26px;color:var(--rosso);transform-origin:100% 50%;transform:rotate(-9deg) scale(1.6);opacity:0;pointer-events:none;transition:transform .5s cubic-bezier(.3,1.6,.5,1),opacity .2s}
 .timbro svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .timbro path{fill:none;stroke:currentColor;stroke-width:2.5;vector-effect:non-scaling-stroke}
-.timbro span{font-family:var(--d);font-weight:800;font-stretch:125%;text-transform:uppercase;font-size:20px;letter-spacing:.01em}
+.timbro span{font-family:var(--d);font-weight:700;font-size:20px;letter-spacing:.01em}
 .inviato .timbro{opacity:.92;transform:rotate(-9deg) scale(1)}
 .inviato .biglietto .cartiglio path{fill:transparent}
 .inviato .biglietto .cartiglio{color:var(--fg)}
@@ -281,7 +281,7 @@ button.cartiglio{background:none;border:0;cursor:pointer;-webkit-appearance:none
 
   <form id="ord" class="pannello" novalidate>
     <p class="quale"><a href="ordina.html" aria-current="page">Una torta</a><a href="vassoio.html">Un vassoio di pasticcini</a><a href="biscotti.html">I biscotti</a></p>
-    <div class="avanz"><span><b id="a-n">01</b> / <span id="a-tot">08</span></span><ol aria-hidden="true"></ol><span class="vh" id="a-dove" aria-live="polite"></span></div>
+    <div class="avanz"><span class="vh"><b id="a-n">01</b> / <span id="a-tot">08</span></span><ol aria-hidden="true"></ol><span class="vh" id="a-dove" aria-live="polite"></span></div>
 
     <fieldset class="passo" data-passo="persone">
       <legend>Quanti <em>siete?</em></legend>
@@ -354,6 +354,6 @@ button.cartiglio{background:none;border:0;cursor:pointer;-webkit-appearance:none
 </main>
 
 <script src="vendor/gsap.min.js"></script>
-<script src="js/scena.js?v=19"></script>
+<script src="js/scena.js?v=20"></script>
 </body>
 </html>
